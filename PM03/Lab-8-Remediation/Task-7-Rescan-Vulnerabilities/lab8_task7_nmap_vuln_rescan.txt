@@ -1,0 +1,160 @@
+# Nmap 7.991 scan initiated Sun Nov 29 21:28:09 2026 as: /usr/lib/nmap/nmap -sV --script vuln,vulners -oN lab8_task7_nmap_vuln_rescan.txt 192.168.56.107
+Nmap scan report for 192.168.56.107
+Host is up (0.0019s latency).
+Not shown: 999 filtered tcp ports (no-response)
+PORT   STATE SERVICE VERSION
+80/tcp open  http    Apache httpd 2.4.66 ((Ubuntu))
+|_http-csrf: Couldn't find any CSRF vulnerabilities.
+|_http-stored-xss: Couldn't find any stored XSS vulnerabilities.
+|_http-server-header: Apache/2.4.66 (Ubuntu)
+|_http-dombased-xss: Couldn't find any DOM based XSS.
+| vulners: 
+|   cpe:/a:apache:http_server:2.4.66: 
+|     	8A98C883-14F0-5838-9A8A-A126149A2CEA	10.0	https://vulners.com/githubexploit/8A98C883-14F0-5838-9A8A-A126149A2CEA	*EXPLOIT*
+|     	8621F4E6-19EA-5FA2-9C4E-6FCFE544B313	10.0	https://vulners.com/githubexploit/8621F4E6-19EA-5FA2-9C4E-6FCFE544B313	*EXPLOIT*
+|     	MEND:CVE-2026-59797	9.8	https://vulners.com/mend/MEND:CVE-2026-59797
+|     	MEND:CVE-2026-57941	9.8	https://vulners.com/mend/MEND:CVE-2026-57941
+|     	MEND:CVE-2026-56154	9.8	https://vulners.com/mend/MEND:CVE-2026-56154
+|     	MEND:CVE-2026-44631	9.8	https://vulners.com/mend/MEND:CVE-2026-44631
+|     	MEND:CVE-2026-29167	9.8	https://vulners.com/mend/MEND:CVE-2026-29167
+|     	MEND:CVE-2026-119618	9.8	https://vulners.com/mend/MEND:CVE-2026-119618
+|     	CVE-2026-59797	9.8	https://vulners.com/cve/CVE-2026-59797
+|     	CVE-2026-57941	9.8	https://vulners.com/cve/CVE-2026-57941
+|     	CVE-2026-56154	9.8	https://vulners.com/cve/CVE-2026-56154
+|     	CVE-2026-44631	9.8	https://vulners.com/cve/CVE-2026-44631
+|     	CVE-2026-29167	9.8	https://vulners.com/cve/CVE-2026-29167
+|     	CVE-2026-28780	9.8	https://vulners.com/cve/CVE-2026-28780
+|     	MEND:CVE-2026-73636	9.2	https://vulners.com/mend/MEND:CVE-2026-73636
+|     	MEND:CVE-2026-42535	9.1	https://vulners.com/mend/MEND:CVE-2026-42535
+|     	CVE-2026-89282	9.1	https://vulners.com/cve/CVE-2026-89282
+|     	CVE-2026-42535	9.1	https://vulners.com/cve/CVE-2026-42535
+|     	704E98B8-3443-5ACE-B86E-C5DB7C712E71	9.1	https://vulners.com/githubexploit/704E98B8-3443-5ACE-B86E-C5DB7C712E71	*EXPLOIT*
+|     	PACKETSTORM:223514	8.8	https://vulners.com/packetstorm/PACKETSTORM:223514	*EXPLOIT*
+|     	PACKETSTORM:222195	8.8	https://vulners.com/packetstorm/PACKETSTORM:222195	*EXPLOIT*
+|     	MEND:CVE-2026-93546	8.8	https://vulners.com/mend/MEND:CVE-2026-93546
+|     	MEND:CVE-2026-24072	8.8	https://vulners.com/mend/MEND:CVE-2026-24072
+|     	MEND:CVE-2026-23918	8.8	https://vulners.com/mend/MEND:CVE-2026-23918
+|     	FF8046F6-59B1-5FBB-9F70-8FC3D6F2EF66	8.8	https://vulners.com/githubexploit/FF8046F6-59B1-5FBB-9F70-8FC3D6F2EF66	*EXPLOIT*
+|     	EDB-ID:52577	8.8	https://vulners.com/exploitdb/EDB-ID:52577	*EXPLOIT*
+|     	E3046672-76E0-5D11-991F-756A01B3E0EC	8.8	https://vulners.com/githubexploit/E3046672-76E0-5D11-991F-756A01B3E0EC	*EXPLOIT*
+|     	CVE-2026-93546	8.8	https://vulners.com/cve/CVE-2026-93546
+|     	CVE-2026-24072	8.8	https://vulners.com/cve/CVE-2026-24072
+|     	CVE-2026-23918	8.8	https://vulners.com/cve/CVE-2026-23918
+|     	BA8A46A4-71BC-5D43-B3FC-D50C9ADB0348	8.8	https://vulners.com/githubexploit/BA8A46A4-71BC-5D43-B3FC-D50C9ADB0348	*EXPLOIT*
+|     	AEE4B3AA-4C98-5A59-B89E-B854736F36DA	8.8	https://vulners.com/githubexploit/AEE4B3AA-4C98-5A59-B89E-B854736F36DA	*EXPLOIT*
+|     	A073AC78-1452-570E-B94C-54F2AC0751AA	8.8	https://vulners.com/githubexploit/A073AC78-1452-570E-B94C-54F2AC0751AA	*EXPLOIT*
+|     	A0490CD5-A987-5168-91C3-E9E9264A02DF	8.8	https://vulners.com/githubexploit/A0490CD5-A987-5168-91C3-E9E9264A02DF	*EXPLOIT*
+|     	92FEC48F-49A0-52E6-916C-4B94BEE6A1BC	8.8	https://vulners.com/githubexploit/92FEC48F-49A0-52E6-916C-4B94BEE6A1BC	*EXPLOIT*
+|     	8A69D3F8-27C0-508D-B54A-79182141AB36	8.8	https://vulners.com/githubexploit/8A69D3F8-27C0-508D-B54A-79182141AB36	*EXPLOIT*
+|     	6FDDDAD4-29D6-53E5-A3C9-C44014C0F5E7	8.8	https://vulners.com/githubexploit/6FDDDAD4-29D6-53E5-A3C9-C44014C0F5E7	*EXPLOIT*
+|     	6E9B0B31-6FD4-5E8C-9907-69DF0B4465A1	8.8	https://vulners.com/githubexploit/6E9B0B31-6FD4-5E8C-9907-69DF0B4465A1	*EXPLOIT*
+|     	69A523A2-6161-52D7-819A-B1A5C90B6BBE	8.8	https://vulners.com/githubexploit/69A523A2-6161-52D7-819A-B1A5C90B6BBE	*EXPLOIT*
+|     	40379BCA-07F4-5401-B618-4640793D350D	8.8	https://vulners.com/githubexploit/40379BCA-07F4-5401-B618-4640793D350D	*EXPLOIT*
+|     	356D4D43-355E-5645-9153-794D0EB4C307	8.8	https://vulners.com/githubexploit/356D4D43-355E-5645-9153-794D0EB4C307	*EXPLOIT*
+|     	MEND:CVE-2026-63718	8.7	https://vulners.com/mend/MEND:CVE-2026-63718
+|     	MEND:CVE-2026-63686	8.7	https://vulners.com/mend/MEND:CVE-2026-63686
+|     	MEND:CVE-2026-63292	8.7	https://vulners.com/mend/MEND:CVE-2026-63292
+|     	MEND:CVE-2026-63045	8.7	https://vulners.com/mend/MEND:CVE-2026-63045
+|     	MEND:CVE-2026-59685	8.7	https://vulners.com/mend/MEND:CVE-2026-59685
+|     	MEND:CVE-2026-56153	8.7	https://vulners.com/mend/MEND:CVE-2026-56153
+|     	MEND:CVE-2026-49975	8.7	https://vulners.com/mend/MEND:CVE-2026-49975
+|     	MEND:CVE-2026-48005	8.7	https://vulners.com/mend/MEND:CVE-2026-48005
+|     	MEND:CVE-2026-47360	8.7	https://vulners.com/mend/MEND:CVE-2026-47360
+|     	MEND:CVE-2026-46729	8.7	https://vulners.com/mend/MEND:CVE-2026-46729
+|     	MEND:CVE-2026-42536	8.7	https://vulners.com/mend/MEND:CVE-2026-42536
+|     	MEND:CVE-2026-34356	8.7	https://vulners.com/mend/MEND:CVE-2026-34356
+|     	MEND:CVE-2026-34355	8.7	https://vulners.com/mend/MEND:CVE-2026-34355
+|     	MEND:CVE-2026-34059	8.7	https://vulners.com/mend/MEND:CVE-2026-34059
+|     	MEND:CVE-2026-29169	8.7	https://vulners.com/mend/MEND:CVE-2026-29169
+|     	MEND:CVE-2026-106023	8.7	https://vulners.com/mend/MEND:CVE-2026-106023
+|     	CVE-2026-89281	8.4	https://vulners.com/cve/CVE-2026-89281
+|     	MSF:AUXILIARY-SCANNER-HTTP-APACHE_MOD_HTTP2_CVE_2026_119618-	8.1	https://vulners.com/metasploit/MSF:AUXILIARY-SCANNER-HTTP-APACHE_MOD_HTTP2_CVE_2026_119618-	*EXPLOIT*
+|     	CVE-2026-73636	8.1	https://vulners.com/cve/CVE-2026-73636
+|     	CVE-2026-119618	8.1	https://vulners.com/cve/CVE-2026-119618
+|     	5DED1A23-2805-5B2B-B650-BA9D9814F5ED	8.1	https://vulners.com/githubexploit/5DED1A23-2805-5B2B-B650-BA9D9814F5ED	*EXPLOIT*
+|     	1DAYEXPLOIT:CVE-2026-119618	8.1	https://vulners.com/1dayexploit/1DAYEXPLOIT:CVE-2026-119618	*EXPLOIT*
+|     	1091F577-AFBB-56D8-BB05-09C354112354	8.1	https://vulners.com/githubexploit/1091F577-AFBB-56D8-BB05-09C354112354	*EXPLOIT*
+|     	B7BAFDF9-C9BF-5517-A7B6-4A46F1DFEDEC	7.8	https://vulners.com/githubexploit/B7BAFDF9-C9BF-5517-A7B6-4A46F1DFEDEC	*EXPLOIT*
+|     	EDEE9204-2DB4-5931-983F-6C7DB7FD4FB7	7.5	https://vulners.com/githubexploit/EDEE9204-2DB4-5931-983F-6C7DB7FD4FB7	*EXPLOIT*
+|     	CVE-2026-63718	7.5	https://vulners.com/cve/CVE-2026-63718
+|     	CVE-2026-63686	7.5	https://vulners.com/cve/CVE-2026-63686
+|     	CVE-2026-63292	7.5	https://vulners.com/cve/CVE-2026-63292
+|     	CVE-2026-63045	7.5	https://vulners.com/cve/CVE-2026-63045
+|     	CVE-2026-59685	7.5	https://vulners.com/cve/CVE-2026-59685
+|     	CVE-2026-56449	7.5	https://vulners.com/cve/CVE-2026-56449
+|     	CVE-2026-56153	7.5	https://vulners.com/cve/CVE-2026-56153
+|     	CVE-2026-49975	7.5	https://vulners.com/cve/CVE-2026-49975
+|     	CVE-2026-48005	7.5	https://vulners.com/cve/CVE-2026-48005
+|     	CVE-2026-47360	7.5	https://vulners.com/cve/CVE-2026-47360
+|     	CVE-2026-46729	7.5	https://vulners.com/cve/CVE-2026-46729
+|     	CVE-2026-42536	7.5	https://vulners.com/cve/CVE-2026-42536
+|     	CVE-2026-34356	7.5	https://vulners.com/cve/CVE-2026-34356
+|     	CVE-2026-34355	7.5	https://vulners.com/cve/CVE-2026-34355
+|     	CVE-2026-34059	7.5	https://vulners.com/cve/CVE-2026-34059
+|     	CVE-2026-29169	7.5	https://vulners.com/cve/CVE-2026-29169
+|     	C2EB4AA1-0C70-5104-AF4C-BC274F5A5B7A	7.5	https://vulners.com/githubexploit/C2EB4AA1-0C70-5104-AF4C-BC274F5A5B7A	*EXPLOIT*
+|     	A5675239-3520-5F86-A975-8C0FBB77C2A9	7.5	https://vulners.com/githubexploit/A5675239-3520-5F86-A975-8C0FBB77C2A9	*EXPLOIT*
+|     	92C0957A-F7CF-5B24-B6B3-B6B5F0C22EC9	7.5	https://vulners.com/githubexploit/92C0957A-F7CF-5B24-B6B3-B6B5F0C22EC9	*EXPLOIT*
+|     	8A1A8D98-62D2-5A2D-8D42-694C66E0D1C4	7.5	https://vulners.com/githubexploit/8A1A8D98-62D2-5A2D-8D42-694C66E0D1C4	*EXPLOIT*
+|     	870911BF-5AC6-5253-9C61-EEB55CC505CC	7.5	https://vulners.com/githubexploit/870911BF-5AC6-5253-9C61-EEB55CC505CC	*EXPLOIT*
+|     	83A428C4-BFA1-573B-A05F-7E0A55E119C5	7.5	https://vulners.com/githubexploit/83A428C4-BFA1-573B-A05F-7E0A55E119C5	*EXPLOIT*
+|     	742112F7-4755-5E94-8DD2-899160B59E5E	7.5	https://vulners.com/githubexploit/742112F7-4755-5E94-8DD2-899160B59E5E	*EXPLOIT*
+|     	5B7082BE-022C-5DCA-BCDA-0F8EDD0E5085	7.5	https://vulners.com/githubexploit/5B7082BE-022C-5DCA-BCDA-0F8EDD0E5085	*EXPLOIT*
+|     	4B051C78-13E6-52F9-A39E-4C7E49ACB51A	7.5	https://vulners.com/githubexploit/4B051C78-13E6-52F9-A39E-4C7E49ACB51A	*EXPLOIT*
+|     	238D27D0-2B6D-59DE-B1AC-12B79D1C507C	7.5	https://vulners.com/githubexploit/238D27D0-2B6D-59DE-B1AC-12B79D1C507C	*EXPLOIT*
+|     	MEND:CVE-2026-73637	7.3	https://vulners.com/mend/MEND:CVE-2026-73637
+|     	MEND:CVE-2026-48913	7.3	https://vulners.com/mend/MEND:CVE-2026-48913
+|     	MEND:CVE-2026-44186	7.3	https://vulners.com/mend/MEND:CVE-2026-44186
+|     	MEND:CVE-2026-44185	7.3	https://vulners.com/mend/MEND:CVE-2026-44185
+|     	MEND:CVE-2026-29168	7.3	https://vulners.com/mend/MEND:CVE-2026-29168
+|     	CVE-2026-73637	7.3	https://vulners.com/cve/CVE-2026-73637
+|     	CVE-2026-48913	7.3	https://vulners.com/cve/CVE-2026-48913
+|     	CVE-2026-44186	7.3	https://vulners.com/cve/CVE-2026-44186
+|     	CVE-2026-44185	7.3	https://vulners.com/cve/CVE-2026-44185
+|     	CVE-2026-29168	7.3	https://vulners.com/cve/CVE-2026-29168
+|     	MEND:CVE-2026-79768	6.9	https://vulners.com/mend/MEND:CVE-2026-79768
+|     	MEND:CVE-2026-58415	6.9	https://vulners.com/mend/MEND:CVE-2026-58415
+|     	MEND:CVE-2026-43951	6.9	https://vulners.com/mend/MEND:CVE-2026-43951
+|     	MEND:CVE-2026-34032	6.9	https://vulners.com/mend/MEND:CVE-2026-34032
+|     	MEND:CVE-2026-33857	6.9	https://vulners.com/mend/MEND:CVE-2026-33857
+|     	MEND:CVE-2026-33523	6.9	https://vulners.com/mend/MEND:CVE-2026-33523
+|     	MEND:CVE-2026-33007	6.9	https://vulners.com/mend/MEND:CVE-2026-33007
+|     	MEND:CVE-2026-44119	6.8	https://vulners.com/mend/MEND:CVE-2026-44119
+|     	CVE-2026-43951	6.5	https://vulners.com/cve/CVE-2026-43951
+|     	CVE-2026-33523	6.5	https://vulners.com/cve/CVE-2026-33523
+|     	MEND:CVE-2026-42356	6.3	https://vulners.com/mend/MEND:CVE-2026-42356
+|     	MEND:CVE-2026-33006	6.3	https://vulners.com/mend/MEND:CVE-2026-33006
+|     	MEND:CVE-2026-29170	6.1	https://vulners.com/mend/MEND:CVE-2026-29170
+|     	CVE-2026-29170	6.1	https://vulners.com/cve/CVE-2026-29170
+|     	CVE-2026-44119	5.5	https://vulners.com/cve/CVE-2026-44119
+|     	MEND:CVE-2026-42528	5.3	https://vulners.com/mend/MEND:CVE-2026-42528
+|     	CVE-2026-79768	5.3	https://vulners.com/cve/CVE-2026-79768
+|     	CVE-2026-58415	5.3	https://vulners.com/cve/CVE-2026-58415
+|     	CVE-2026-34032	5.3	https://vulners.com/cve/CVE-2026-34032
+|     	CVE-2026-33857	5.3	https://vulners.com/cve/CVE-2026-33857
+|     	CVE-2026-33007	5.3	https://vulners.com/cve/CVE-2026-33007
+|     	EA6ADD14-D80B-5DC2-9991-1F9663E2D09F	4.8	https://vulners.com/githubexploit/EA6ADD14-D80B-5DC2-9991-1F9663E2D09F	*EXPLOIT*
+|     	CVE-2026-33006	4.8	https://vulners.com/cve/CVE-2026-33006
+|     	CVE-2026-42528	4.3	https://vulners.com/cve/CVE-2026-42528
+|     	CVE-2026-42356	3.7	https://vulners.com/cve/CVE-2026-42356
+|     	CDF59E85-8B42-5073-A637-B11580C962DE	3.7	https://vulners.com/githubexploit/CDF59E85-8B42-5073-A637-B11580C962DE	*EXPLOIT*
+|     	GHSA-XM48-VPF9-PGMX	0.0	https://vulners.com/github/GHSA-XM48-VPF9-PGMX
+|     	F68B3E37-7029-5959-8AC3-B623213F0060	0.0	https://vulners.com/githubexploit/F68B3E37-7029-5959-8AC3-B623213F0060	*EXPLOIT*
+|     	EF452BBF-C73D-5440-950F-45BF5BF154BD	0.0	https://vulners.com/githubexploit/EF452BBF-C73D-5440-950F-45BF5BF154BD	*EXPLOIT*
+|     	E916291A-9600-55AA-A02C-F5B6868AEE45	0.0	https://vulners.com/githubexploit/E916291A-9600-55AA-A02C-F5B6868AEE45	*EXPLOIT*
+|     	E79A6741-30BC-5E5C-AAA5-B3FB5F378916	0.0	https://vulners.com/githubexploit/E79A6741-30BC-5E5C-AAA5-B3FB5F378916	*EXPLOIT*
+|     	CCD67050-25F8-5CF4-9427-A10B0780D131	0.0	https://vulners.com/githubexploit/CCD67050-25F8-5CF4-9427-A10B0780D131	*EXPLOIT*
+|     	C3ADAAB9-BAD7-5AF9-A17B-B4592F47C2F4	0.0	https://vulners.com/githubexploit/C3ADAAB9-BAD7-5AF9-A17B-B4592F47C2F4	*EXPLOIT*
+|     	9BBE0311-663E-59D6-9070-273BE6CADABE	0.0	https://vulners.com/githubexploit/9BBE0311-663E-59D6-9070-273BE6CADABE	*EXPLOIT*
+|     	7A49EA55-EA79-51CB-BA97-DBF3C05CF885	0.0	https://vulners.com/githubexploit/7A49EA55-EA79-51CB-BA97-DBF3C05CF885	*EXPLOIT*
+|     	75628651-35E8-58D7-B3E0-F41FEBE82433	0.0	https://vulners.com/githubexploit/75628651-35E8-58D7-B3E0-F41FEBE82433	*EXPLOIT*
+|     	74A7BA4E-D496-587B-A72A-FA0BE663F994	0.0	https://vulners.com/githubexploit/74A7BA4E-D496-587B-A72A-FA0BE663F994	*EXPLOIT*
+|     	5E84C426-E374-5A47-AEDC-37EE818778BB	0.0	https://vulners.com/githubexploit/5E84C426-E374-5A47-AEDC-37EE818778BB	*EXPLOIT*
+|     	4E732919-19F8-57FA-900F-B41B2A62CC18	0.0	https://vulners.com/githubexploit/4E732919-19F8-57FA-900F-B41B2A62CC18	*EXPLOIT*
+|     	483C81F1-40D0-50DF-9A46-DD1A51EBC272	0.0	https://vulners.com/githubexploit/483C81F1-40D0-50DF-9A46-DD1A51EBC272	*EXPLOIT*
+|     	1309D7B1-FB86-50BB-9D65-9C4636E7DD11	0.0	https://vulners.com/githubexploit/1309D7B1-FB86-50BB-9D65-9C4636E7DD11	*EXPLOIT*
+|_    	053811C3-D263-581A-988E-2D2E8ACFAD4F	0.0	https://vulners.com/githubexploit/053811C3-D263-581A-988E-2D2E8ACFAD4F	*EXPLOIT*
+MAC Address: 08:00:27:0C:31:88 (Oracle VirtualBox virtual NIC)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sun Nov 29 21:28:56 2026 -- 1 IP address (1 host up) scanned in 47.52 seconds

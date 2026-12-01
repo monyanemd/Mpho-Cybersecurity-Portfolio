@@ -1,0 +1,56 @@
+EXCERPT of lab8_task4_aide_check_before_reinit.log (9230818 bytes, SHA-256 b16e34b029dae473542652d8047097d057581cb2965582774cc8b44be6f2584f).
+Contains the header and summary, then every later line mentioning clientdata, svc-sync or guestuser. The full log is not published because of its size.
+
+Entry /mnt/clientdata in databases has different attributes: -e2fsattrs
+Start timestamp: 2026-11-29 17:26:33 +0000 (AIDE 0.19.2)
+AIDE found differences between database and filesystem!!
+Ignored e2fs attributes: EINV
+
+Summary:
+  Total number of entries:	170950
+  Added entries:		46201
+  Removed entries:		41061
+  Changed entries:		3383
+
+---------------------------------------------------
+Added entries:
+---------------------------------------------------
+
+f++++++++++++++++++: /boot/System.map-7.0.0-44-generic
+f++++++++++++++++++: /boot/config-7.0.0-44-generic
+
+--- lines mentioning clientdata, svc-sync or guestuser ---
+f++++++++++++++++++: /etc/cron.d/clientdata-backup
+d++++++++++++++++++: /home/guestuser
+f++++++++++++++++++: /home/guestuser/.bash_history
+f++++++++++++++++++: /home/guestuser/.bash_logout
+f++++++++++++++++++: /home/guestuser/.bashrc
+d++++++++++++++++++: /home/guestuser/.cache
+f++++++++++++++++++: /home/guestuser/.cache/motd.legal-displayed
+f++++++++++++++++++: /home/guestuser/.profile
+f++++++++++++++++++: /home/mpho/clientdata-source-hashes-20261124T135026Z.txt
+f++++++++++++++++++: /home/mpho/lab8_task1_guestuser_bash_history.txt
+f++++++++++++++++++: /mnt/clientdata/bokamoso-test.txt
+f++++++++++++++++++: /mnt/clientdata/client1.txt
+f++++++++++++++++++: /mnt/clientdata/lehakoe-test.txt
+f++++++++++++++++++: /root/clientdata-source-hashes-20261124T135134Z.txt
+f++++++++++++++++++: /run/faillock/guestuser
+f++++++++++++++++++: /run/faillock/svc-sync
+f++++++++++++++++++: /srv/clientdata.encrypted/CVlSR_RaUTgdXmBydVKcFSD53SfqMm3IhGLlgmzFgT4
+f++++++++++++++++++: /srv/clientdata.encrypted/N03AGZCESvb4dzhytUcQXQ
+f++++++++++++++++++: /srv/clientdata.encrypted/eJ_1Ddk5pB1lydpXaXJX7ZYqN6g09hw8_olov5o3UgU
+f++++++++++++++++++: /usr/local/bin/backup-clientdata.sh
+d++++++++++++++++++: /var/backups/clientdata
+f++++++++++++++++++: /var/backups/clientdata/bokamoso-test.txt
+f++++++++++++++++++: /var/backups/clientdata/client1.txt
+f++++++++++++++++++: /var/backups/clientdata/lehakoe-test.txt
+f++++++++++++++++++: /var/log/clientdata-backup.log
+f------------------: /srv/clientdata/bokamoso-test.txt
+f------------------: /srv/clientdata/client1.txt
+f------------------: /srv/clientdata/lehakoe-test.txt
+d =.pug mci. A. -  : /mnt/clientdata
+d =.p.. mc.. .. .  : /srv/clientdata
+d =.pug mc.. A. .  : /srv/clientdata.encrypted
+Directory: /mnt/clientdata
+Directory: /srv/clientdata
+Directory: /srv/clientdata.encrypted

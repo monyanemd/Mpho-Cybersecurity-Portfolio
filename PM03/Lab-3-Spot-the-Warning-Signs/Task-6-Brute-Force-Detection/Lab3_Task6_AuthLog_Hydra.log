@@ -1,0 +1,19 @@
+=== Task 6: Ubuntu auth-log entries during Hydra brute-force test, 23 Nov 2026 ===
+2026-11-23T14:52:12.610213+00:00 ubuntu03 sshd-session[12628]: Received disconnect from 192.168.56.102 port 43910:11: Bye Bye [preauth]
+2026-11-23T14:52:12.620458+00:00 ubuntu03 sshd-session[12628]: Disconnected from authenticating user mpho 192.168.56.102 port 43910 [preauth]
+2026-11-23T14:52:13.388128+00:00 ubuntu03 sshd-session[12630]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T14:52:13.469691+00:00 ubuntu03 sshd-session[12633]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T14:52:13.628104+00:00 ubuntu03 sshd-session[12631]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T14:52:13.668989+00:00 ubuntu03 sshd-session[12634]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T14:52:15.182119+00:00 ubuntu03 sshd-session[12630]: Failed password for mpho from 192.168.56.102 port 43924 ssh2
+2026-11-23T14:52:15.410564+00:00 ubuntu03 sshd-session[12633]: Failed password for mpho from 192.168.56.102 port 43936 ssh2
+2026-11-23T14:52:15.604637+00:00 ubuntu03 sshd-session[12634]: Failed password for mpho from 192.168.56.102 port 43950 ssh2
+2026-11-23T14:52:15.607747+00:00 ubuntu03 sshd-session[12631]: Failed password for mpho from 192.168.56.102 port 43934 ssh2
+2026-11-23T14:52:18.663367+00:00 ubuntu03 sshd-session[12630]: Failed password for mpho from 192.168.56.102 port 43924 ssh2
+2026-11-23T14:52:19.081800+00:00 ubuntu03 sshd-session[12633]: Failed password for mpho from 192.168.56.102 port 43936 ssh2
+2026-11-23T14:52:19.322603+00:00 ubuntu03 sshd-session[12631]: Failed password for mpho from 192.168.56.102 port 43934 ssh2
+2026-11-23T14:52:19.585311+00:00 ubuntu03 sshd-session[12634]: Failed password for mpho from 192.168.56.102 port 43950 ssh2
+2026-11-23T14:52:20.484321+00:00 ubuntu03 sshd-session[12630]: Failed password for mpho from 192.168.56.102 port 43924 ssh2
+2026-11-23T14:52:20.586824+00:00 ubuntu03 sshd-session[12630]: error: maximum authentication attempts exceeded for mpho from 192.168.56.102 port 43924 ssh2 [preauth]
+2026-11-23T14:52:20.588978+00:00 ubuntu03 sshd-session[12630]: Disconnecting authenticating user mpho 192.168.56.102 port 43924: Too many authentication failures [preauth]
+2026-11-23T14:52:20.590586+00:00 ubuntu03 sshd-session[12630]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho

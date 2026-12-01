@@ -1,0 +1,63 @@
+LAB 7 - TASK 5: REMOVE PERSONNEL AND ACCOUNTS INVOLVED
+EV-04: Independent Lockout Verification (chage / getent)
+================================================================
+
+Purpose:
+Independently confirm that the account-lockout actions in EV-02
+actually took effect at the system level, rather than only trusting
+that the usermod commands ran without error.
+
+Commands run (Ubuntu Server, mpho@ubuntu03):
+----------------------------------------------------------------------
+date -u
+sudo chage -l guestuser
+sudo chage -l svc-sync
+getent passwd guestuser svc-sync
+date -u
+----------------------------------------------------------------------
+
+Captured output:
+----------------------------------------------------------------------
+Thu Nov 26 08:04:19 PM UTC 2026
+
+guestuser:
+  Last password change                                   : Nov 26, 2026
+  Password expires                                        : never
+  Password inactive                                       : never
+  Account expires                                         : Jan 02, 1970
+  Minimum number of days between password change          : 0
+  Maximum number of days between password change          : 99999
+  Number of days of warning before password expires       : 7
+
+svc-sync:
+  Last password change                                   : Nov 26, 2026
+  Password expires                                        : never
+  Password inactive                                       : never
+  Account expires                                         : Jan 02, 1970
+  Minimum number of days between password change          : 0
+  Maximum number of days between password change          : 99999
+  Number of days of warning before password expires       : 7
+
+guestuser:x:1005:1007::/home/guestuser:/usr/sbin/nologin
+svc-sync:x:1006:1008::/home/svc-sync:/usr/sbin/nologin
+
+Thu Nov 26 08:04:25 PM UTC 2026
+----------------------------------------------------------------------
+
+Analyst findings:
+- "Account expires: Jan 02, 1970" for both accounts confirms the
+  forced expiry (set via `usermod -e 1`) is in effect - both accounts
+  are expired as of a date far in the past, meaning they cannot be
+  used to log in regardless of password state.
+- `getent passwd` confirms the login shell for both accounts is now
+  `/usr/sbin/nologin` - even if authentication somehow succeeded (e.g.
+  a cached credential or key), no interactive shell would be granted.
+- This closes the loop on the lockout verification noted as
+  outstanding in EV-02: both the password-lock and the account-
+  expiry/shell-change layers are now independently confirmed at the
+  system level, not just assumed from command exit status.
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps. Screenshot of this same terminal
+  session retained as EV-05 (visual corroboration).

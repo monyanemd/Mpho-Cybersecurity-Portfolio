@@ -1,0 +1,91 @@
+LAB 7 - TASK 7: UPDATE PROTECTIONS
+EV-01: Fail2ban sshd Jail - Tightened Configuration
+================================================================
+
+Purpose:
+Tighten the Fail2ban sshd jail so a repeat of the original brute-force
+pattern (Lab 6 finding: 7 attempts, Hydra wordlist) is blocked faster
+and banned for meaningfully longer, rather than relying on manual
+analyst intervention.
+
+Before (defaults, no override in jail.local):
+----------------------------------------------------------------------
+maxretry = 5
+findtime = 600   (10 minutes)
+bantime  = 600   (10 minutes)
+----------------------------------------------------------------------
+Weakness identified: a 10-minute ban is trivial for a determined
+attacker to simply wait out and resume. This matches the original
+incident, where Fail2ban did correctly auto-ban the attacker IP, but
+the facilitator had to manually unban it to let the scenario proceed -
+in a real incident, a 10-minute ban alone would not have provided
+durable protection.
+
+Change applied (/etc/fail2ban/jail.local, [sshd] section):
+----------------------------------------------------------------------
+maxretry = 3
+findtime = 600
+bantime = 3600            (1 hour)
+bantime.increment = true  (repeat offenders get progressively longer bans)
+bantime.factor = 2        (each repeat offense doubles the ban time)
+bantime.maxtime = 86400   (ban time capped at 24 hours)
+----------------------------------------------------------------------
+
+Troubleshooting encountered (documented honestly, not hidden):
+1. First attempt appended a brand-new [sshd] section to the end of
+   jail.local rather than editing the existing one. Fail2ban's config
+   parser (unlike standard Python configparser) rejects a duplicate
+   section header in the same file - service failed to start with
+   "section 'sshd' already exists" (confirmed via `systemctl status`
+   and `fail2ban-client -t`). Fixed by removing the duplicate block
+   and instead inserting the new settings directly into the existing
+   [sshd] section.
+2. The first insert attempt used `sed` pattern-matching on the
+   "backend = %(sshd_backend)s" line with incorrect whitespace
+   (expected 4 spaces before "="; actual file had 1), so the pattern
+   silently matched nothing and no change was made - `fail2ban-client
+   -t` reported success because it was validating the unchanged file,
+   not the intended new config. This was caught by checking the
+   effective values with `fail2ban-client get sshd maxretry/bantime`
+   after a restart and finding they still showed the old defaults.
+   Fixed by using line-number-based insertion instead of pattern
+   matching.
+
+Verification (Ubuntu Server, mpho@ubuntu03):
+----------------------------------------------------------------------
+date -u
+sudo systemctl restart fail2ban
+sleep 2
+sudo fail2ban-client get sshd maxretry
+sudo fail2ban-client get sshd findtime
+sudo fail2ban-client get sshd bantime
+date -u
+----------------------------------------------------------------------
+Output:
+Thu Nov 26 08:40:22 PM UTC 2026
+3
+600
+3600
+Thu Nov 26 08:40:26 PM UTC 2026
+----------------------------------------------------------------------
+
+Analyst findings:
+- Effective values independently confirmed via `fail2ban-client get`
+  (not just assumed from the config file contents) match the intended
+  tightened policy: ban after 3 failures instead of 5, 1-hour ban
+  instead of 10 minutes, with escalating bans (up to 24h) for repeat
+  offenders from the same source.
+- This is a direct mitigation against a repeat of the exact technique
+  used in this incident (T1110 - Brute Force).
+- Both configuration mistakes made during this task were caught by
+  independently verifying effective runtime values rather than
+  trusting that a command "ran without error" meant it worked -
+  consistent with this project's standing verification discipline.
+
+MITRE ATT&CK mapping:
+- T1110 (Brute Force) - this control directly mitigates against a
+  repeat of the technique that compromised guestuser in this incident.
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps.

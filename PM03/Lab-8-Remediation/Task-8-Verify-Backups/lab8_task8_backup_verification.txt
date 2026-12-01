@@ -1,0 +1,52 @@
+=== Task 8: Backup Verification ===
+--- Cron entry ---
+/etc/cron.d/clientdata-backup:0 * * * * root /usr/local/bin/backup-clientdata.sh
+--- Script present ---
+-rwxr-xr-x 1 root root 730 Nov 24 15:15 /usr/local/bin/backup-clientdata.sh
+--- Recent log (showing remote failures while Kali was off, then success once Kali came up) ---
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261129T170001Z ===
+=== Backup run: 20261129T180121Z ===
+sending incremental file list
+
+sent 192 bytes  received 19 bytes  422.00 bytes/sec
+total size is 103  speedup is 0.49
+ssh: connect to host 192.168.56.10 port 22: No route to host
+rsync: connection unexpectedly closed (0 bytes received so far) [sender]
+rsync error: error in rsync protocol data stream (code 12) at io.c(232) [sender=3.4.1]
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+beba3b4f3c228034489c082c01a99bd5506d1bff7126273d0f9ef089f3f72870  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261129T180121Z ===
+=== Backup run: 20261129T190001Z ===
+sending incremental file list
+
+sent 192 bytes  received 19 bytes  422.00 bytes/sec
+total size is 103  speedup is 0.49
+ssh: connect to host 192.168.56.10 port 22: No route to host
+rsync: connection unexpectedly closed (0 bytes received so far) [sender]
+rsync error: unexplained error (code 255) at io.c(232) [sender=3.4.1]
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+beba3b4f3c228034489c082c01a99bd5506d1bff7126273d0f9ef089f3f72870  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261129T190001Z ===
+=== Backup run: 20261129T194303Z ===
+sending incremental file list
+
+sent 192 bytes  received 19 bytes  140.67 bytes/sec
+total size is 103  speedup is 0.49
+sending incremental file list
+client1.txt
+
+sent 346 bytes  received 48 bytes  788.00 bytes/sec
+total size is 103  speedup is 0.26
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+beba3b4f3c228034489c082c01a99bd5506d1bff7126273d0f9ef089f3f72870  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261129T194303Z ===
+--- Hash comparison: live file vs local backup vs remote (Kali) backup ---
+beba3b4f3c228034489c082c01a99bd5506d1bff7126273d0f9ef089f3f72870  /mnt/clientdata/client1.txt
+beba3b4f3c228034489c082c01a99bd5506d1bff7126273d0f9ef089f3f72870  /var/backups/clientdata/client1.txt
+Remote (Kali) copy hash (captured separately): beba3b4f3c228034489c082c01a99bd5506d1bff7126273d0f9ef089f3f72870
+--- Finding ---
+All three copies match the CURRENT (post-repair) content. The backup mirrors live state only (rsync --delete, no versioning) - it cannot provide a pre-incident recovery point, confirming the Task 4 finding against this specific requirement.

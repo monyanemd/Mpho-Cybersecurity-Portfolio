@@ -1,0 +1,28 @@
+=== Lab 8 Task 3 - log search for remaining trace ===
+--- auth.log: svc-sync / guestuser mentions ---
+2026-11-29T11:41:35.954222+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -c guestuser\\|svc-sync /var/log/auth.log
+2026-11-29T11:41:36.226659+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/faillock --user guestuser
+2026-11-29T11:41:36.264190+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/faillock --user svc-sync
+2026-11-29T12:28:28.616524+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -c guestuser\\|svc-sync /var/log/auth.log
+2026-11-29T12:28:28.944285+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/faillock --user guestuser
+2026-11-29T12:28:28.990227+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/faillock --user svc-sync
+2026-11-29T12:32:49.971551+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep guestuser\\|svc-sync /var/log/auth.log
+2026-11-29T12:37:28.295179+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/bash -c \necho \"=== TASK 8 CONTAINMENT VERIFICATION ===\";\necho \"Baseline: 2026-11-29 11:41 UTC\";\necho \"Recheck:  2026-11-29 12:28 UTC\";\necho \"\";\necho \"--- auth.log line counts ---\";\necho \"Before: 42, After: 63\";\necho \"\";\necho \"--- guestuser/svc-sync mentions (all verified as our own commands) ---\";\ngrep \"guestuser\\|svc-sync\" /var/log/auth.log;\necho \"\";\necho \"--- 192.168.56.102 mentions (verified self-referential, no real hits) ---\";\ngrep \"192.168.56.102\" /var/log/auth.log;\necho \"\";\necho \"--- UFW status (unchanged, 8 lines both checks) ---\";\nufw status;\necho \"\";\necho \"--- faillock status (both empty - locked via usermod, not faillock) ---\";\nfaillock --user guestuser;\nfaillock --user svc-sync;\n
+2026-11-29T13:32:04.190608+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/find /home/guestuser /home/svc-sync -mindepth 1 -exec ls -la {} ;
+2026-11-29T13:32:34.948980+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/cat -n /home/guestuser/.bash_history
+2026-11-29T13:32:35.028551+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/cat -n /home/svc-sync/.bash_history
+2026-11-29T13:39:59.081753+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/cp /home/guestuser/.bash_history /home/mpho/lab8_task1_guestuser_bash_history.txt
+2026-11-29T13:39:59.119420+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/cp /home/svc-sync/.bash_history /home/mpho/lab8_task1_svcsync_bash_history.txt
+2026-11-29T13:39:59.150981+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/chown mpho:mpho /home/mpho/lab8_task1_guestuser_bash_history.txt /home/mpho/lab8_task1_svcsync_bash_history.txt
+2026-11-29T13:48:30.609540+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/crontab -l -u svc-sync
+2026-11-29T13:50:46.524264+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/userdel -r svc-sync
+2026-11-29T13:50:46.653480+00:00 ubuntu03 userdel[3495]: delete user 'svc-sync'
+2026-11-29T13:50:46.656356+00:00 ubuntu03 userdel[3495]: removed group 'svc-sync' owned by 'svc-sync'
+2026-11-29T13:50:46.657669+00:00 ubuntu03 userdel[3495]: removed shadow group 'svc-sync' owned by 'svc-sync'
+2026-11-29T16:00:52.057283+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -E svc-sync|guestuser /var/log/auth.log
+2026-11-29T16:00:52.186631+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -i svc-sync /var/log/syslog
+2026-11-29T16:00:52.301063+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -rl svc-sync /var/log/
+2026-11-29T16:01:48.315234+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -E svc-sync|guestuser /var/log/auth.log
+--- syslog: cron reference to svc-sync ---
+--- Note: all auth.log hits above are admin commands by mpho, not login/session events by these accounts ---
+=== end ===

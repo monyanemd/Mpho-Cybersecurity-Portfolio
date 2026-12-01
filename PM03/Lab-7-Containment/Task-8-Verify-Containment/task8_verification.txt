@@ -1,0 +1,36 @@
+=== TASK 8 CONTAINMENT VERIFICATION ===
+Baseline: 2026-11-29 11:41 UTC
+Recheck:  2026-11-29 12:28 UTC
+
+--- auth.log line counts ---
+Before: 42, After: 63
+
+--- guestuser/svc-sync mentions (all verified as our own commands) ---
+2026-11-29T11:41:35.954222+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -c guestuser\\|svc-sync /var/log/auth.log
+2026-11-29T11:41:36.226659+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/faillock --user guestuser
+2026-11-29T11:41:36.264190+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/faillock --user svc-sync
+2026-11-29T12:28:28.616524+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -c guestuser\\|svc-sync /var/log/auth.log
+2026-11-29T12:28:28.944285+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/faillock --user guestuser
+2026-11-29T12:28:28.990227+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/sbin/faillock --user svc-sync
+2026-11-29T12:32:49.971551+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep guestuser\\|svc-sync /var/log/auth.log
+2026-11-29T12:37:28.295179+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/bash -c \necho \"=== TASK 8 CONTAINMENT VERIFICATION ===\";\necho \"Baseline: 2026-11-29 11:41 UTC\";\necho \"Recheck:  2026-11-29 12:28 UTC\";\necho \"\";\necho \"--- auth.log line counts ---\";\necho \"Before: 42, After: 63\";\necho \"\";\necho \"--- guestuser/svc-sync mentions (all verified as our own commands) ---\";\ngrep \"guestuser\\|svc-sync\" /var/log/auth.log;\necho \"\";\necho \"--- 192.168.56.102 mentions (verified self-referential, no real hits) ---\";\ngrep \"192.168.56.102\" /var/log/auth.log;\necho \"\";\necho \"--- UFW status (unchanged, 8 lines both checks) ---\";\nufw status;\necho \"\";\necho \"--- faillock status (both empty - locked via usermod, not faillock) ---\";\nfaillock --user guestuser;\nfaillock --user svc-sync;\n
+
+--- 192.168.56.102 mentions (verified self-referential, no real hits) ---
+2026-11-29T12:33:42.045846+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/grep -c 192.168.56.102 /var/log/auth.log
+2026-11-29T12:37:28.295179+00:00 ubuntu03 sudo: mpho : TTY=/dev/pts/0 ; PWD=/home/mpho ; USER=root ; COMMAND=/usr/bin/bash -c \necho \"=== TASK 8 CONTAINMENT VERIFICATION ===\";\necho \"Baseline: 2026-11-29 11:41 UTC\";\necho \"Recheck:  2026-11-29 12:28 UTC\";\necho \"\";\necho \"--- auth.log line counts ---\";\necho \"Before: 42, After: 63\";\necho \"\";\necho \"--- guestuser/svc-sync mentions (all verified as our own commands) ---\";\ngrep \"guestuser\\|svc-sync\" /var/log/auth.log;\necho \"\";\necho \"--- 192.168.56.102 mentions (verified self-referential, no real hits) ---\";\ngrep \"192.168.56.102\" /var/log/auth.log;\necho \"\";\necho \"--- UFW status (unchanged, 8 lines both checks) ---\";\nufw status;\necho \"\";\necho \"--- faillock status (both empty - locked via usermod, not faillock) ---\";\nfaillock --user guestuser;\nfaillock --user svc-sync;\n
+
+--- UFW status (unchanged, 8 lines both checks) ---
+Status: active
+
+To                         Action      From
+--                         ------      ----
+Anywhere                   DENY        192.168.56.102             (log)
+22/tcp                     ALLOW       192.168.56.0/24            # SSH from lab network
+80/tcp                     ALLOW       192.168.56.0/24            # HTTP from lab network
+
+
+--- faillock status (both empty - locked via usermod, not faillock) ---
+guestuser:
+When                Type  Source                                           Valid
+svc-sync:
+When                Type  Source                                           Valid

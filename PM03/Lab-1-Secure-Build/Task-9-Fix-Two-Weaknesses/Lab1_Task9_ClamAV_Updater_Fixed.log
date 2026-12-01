@@ -1,0 +1,50 @@
+Host: ubuntu03  Date: 2026-11-23 09:22:01 UTC
+=== freshclam.log (last 25 lines) ===
+Mon Nov 23 09:16:51 2026 -> --------------------------------------
+Mon Nov 23 09:16:51 2026 -> ClamAV update process started at Mon Nov 23 09:16:51 2026
+Mon Nov 23 09:16:52 2026 -> daily database available for update (local version: 28172, remote version: 28192)
+Mon Nov 23 09:17:50 2026 -> Testing database: '/var/lib/clamav/tmp.86d07cb986/daily.cld' ...
+Mon Nov 23 09:18:06 2026 -> Database test passed.
+Mon Nov 23 09:18:06 2026 -> daily.cld updated (version: 28192, sigs: 355843, f-level: 90, builder: svc.clamav-publisher)
+Mon Nov 23 09:18:06 2026 -> main.cvd database is up-to-date (version: 63, sigs: 3287027, f-level: 90, builder: tomjudge)
+Mon Nov 23 09:18:06 2026 -> bytecode.cvd database is up-to-date (version: 339, sigs: 80, f-level: 90, builder: nrandolp)
+Mon Nov 23 09:18:06 2026 -> ERROR: NotifyClamd: Can't find or parse configuration file /etc/clamav/clamd.conf
+Mon Nov 23 09:18:11 2026 -> --------------------------------------
+Mon Nov 23 09:18:11 2026 -> freshclam daemon 1.5.4 (OS: Linux, ARCH: x86_64, CPU: x86_64)
+Mon Nov 23 09:18:11 2026 -> ClamAV update process started at Mon Nov 23 09:18:11 2026
+Mon Nov 23 09:18:11 2026 -> daily.cld database is up-to-date (version: 28192, sigs: 355843, f-level: 90, builder: svc.clamav-publisher)
+Mon Nov 23 09:18:11 2026 -> main.cvd database is up-to-date (version: 63, sigs: 3287027, f-level: 90, builder: tomjudge)
+Mon Nov 23 09:18:11 2026 -> bytecode.cvd database is up-to-date (version: 339, sigs: 80, f-level: 90, builder: nrandolp)
+Mon Nov 23 09:18:11 2026 -> --------------------------------------
+=== service ===
+● clamav-freshclam.service - ClamAV virus database updater
+     Loaded: loaded (/usr/lib/systemd/system/clamav-freshclam.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-11-23 09:18:10 UTC; 3min 50s ago
+ Invocation: a1428ba81c6249edb64c9246278abf3a
+       Docs: man:freshclam(1)
+             man:freshclam.conf(5)
+             https://docs.clamav.net/
+   Main PID: 2541 (freshclam)
+      Tasks: 1 (limit: 1713)
+     Memory: 2.7M (peak: 3.2M)
+        CPU: 47ms
+     CGroup: /system.slice/clamav-freshclam.service
+             └─2541 /usr/bin/freshclam -d --foreground=true
+
+Nov 23 09:18:10 ubuntu03 systemd[1]: Started clamav-freshclam.service - ClamAV virus database updater.
+Nov 23 09:18:11 ubuntu03 freshclam[2541]: Mon Nov 23 09:18:11 2026 -> ClamAV update process started at Mon Nov 23 09:18:11 2026
+Nov 23 09:18:11 ubuntu03 freshclam[2541]: Mon Nov 23 09:18:11 2026 -> daily.cld database is up-to-date (version: 28192, sigs: 355843, f-level: 90, builder: svc.clamav-publisher)
+Nov 23 09:18:11 ubuntu03 freshclam[2541]: Mon Nov 23 09:18:11 2026 -> main.cvd database is up-to-date (version: 63, sigs: 3287027, f-level: 90, builder: tomjudge)
+Nov 23 09:18:11 ubuntu03 freshclam[2541]: Mon Nov 23 09:18:11 2026 -> bytecode.cvd database is up-to-date (version: 339, sigs: 80, f-level: 90, builder: nrandolp)
+=== version ===
+ClamAV 1.5.4/28192/Mon Nov 23 06:24:27 2026
+=== database files ===
+total 171728
+drwxr-xr-x  2 clamav clamav     4096 Nov 23 09:18 .
+drwxr-xr-x 52 root   root       4096 Nov  2 19:47 ..
+-rw-r--r--  1 clamav clamav     9078 Nov  2 19:52 bytecode-339.cvd.sign
+-rw-r--r--  1 clamav clamav   281702 Nov  2 19:52 bytecode.cvd
+-rw-r--r--  1 clamav clamav 86445568 Nov 23 09:17 daily.cld
+-rw-r--r--  1 clamav clamav       90 Nov  2 19:51 freshclam.dat
+-rw-r--r--  1 clamav clamav     9078 Nov  2 19:52 main-63.cvd.sign
+-rw-r--r--  1 clamav clamav 89072577 Nov  2 19:52 main.cvd

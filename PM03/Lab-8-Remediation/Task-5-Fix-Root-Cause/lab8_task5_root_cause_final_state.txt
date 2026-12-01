@@ -1,0 +1,29 @@
+=== Lab 8 Task 5 - Fix Root Cause - Final State ===
+Captured: Sun Nov 29 06:50:32 PM UTC 2026
+
+--- sshd_config (AllowUsers / PermitRootLogin) ---
+#PermitRootLogin prohibit-password
+# the setting of "PermitRootLogin prohibit-password".
+AllowUsers mpho
+PermitRootLogin no
+
+--- UFW status ---
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] Anywhere                   DENY IN     192.168.56.102             (log)
+[ 2] 80/tcp                     ALLOW IN    192.168.56.0/24            # HTTP from lab network
+[ 3] 22/tcp                     ALLOW IN    192.168.56.1               # SSH from Windows host only
+
+
+--- guestuser password last-change date ---
+Last password change					: Nov 29, 2026
+
+--- Negative test (guestuser blocked by AllowUsers, from earlier) ---
+ssh guestuser@192.168.56.107 -> Permission denied (rejected regardless of password, per OpenSSH design - AllowUsers mpho enforced)
+
+--- Positive test (mpho confirmed working after all changes, from earlier) ---
+ssh mpho@192.168.56.107 -> succeeded
+
+NOTE: Kali Analyst VM (192.168.56.10) negative test against new UFW rule not performed live - VM was off at test time, time-constrained session. UFW config itself (restricted to 192.168.56.1 only) is the evidence of the control; live test from Kali recommended as a follow-up if time allows.

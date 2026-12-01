@@ -1,0 +1,118 @@
+mpho@ubuntu03:~$ date -u; sudo cat /var/log/clientdata-backup.log
+Tue Nov 24 04:19:40 PM UTC 2026
+=== Backup run: 20261124T135531Z ===
+sending incremental file list
+created directory /var/backups/clientdata
+./
+bokamoso-test.txt
+client1.txt
+lehakoe-test.txt
+
+sent 362 bytes  received 129 bytes  982.00 bytes/sec
+total size is 34  speedup is 0.07
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+803098bc9ba4838767acc72616371c427faec7ea6c0d756da6a31da62c79fd03  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261124T135531Z ===
+=== Backup run: 20261124T135958Z ===
+sending incremental file list
+
+sent 200 bytes  received 19 bytes  438.00 bytes/sec
+total size is 34  speedup is 0.16
+sending incremental file list
+./
+bokamoso-test.txt
+client1.txt
+lehakoe-test.txt
+
+sent 366 bytes  received 83 bytes  898.00 bytes/sec
+total size is 34  speedup is 0.08
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+803098bc9ba4838767acc72616371c427faec7ea6c0d756da6a31da62c79fd03  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261124T135958Z ===
+=== Backup run: 20261124T140002Z ===
+sending incremental file list
+
+sent 200 bytes  received 19 bytes  438.00 bytes/sec
+total size is 34  speedup is 0.16
+sending incremental file list
+
+sent 204 bytes  received 19 bytes  446.00 bytes/sec
+total size is 34  speedup is 0.15
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+803098bc9ba4838767acc72616371c427faec7ea6c0d756da6a31da62c79fd03  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261124T140002Z ===
+=== Backup run: 20261124T150001Z ===
+sending incremental file list
+deleting lehakoe-test.txt
+deleting client1.txt
+deleting bokamoso-test.txt
+./
+
+sent 54 bytes  received 82 bytes  272.00 bytes/sec
+total size is 0  speedup is 0.00
+sending incremental file list
+deleting lehakoe-test.txt
+deleting client1.txt
+deleting bokamoso-test.txt
+./
+
+sent 58 bytes  received 82 bytes  93.33 bytes/sec
+total size is 0  speedup is 0.00
+sha256sum: '/var/backups/clientdata/*': No such file or directory
+=== End run: 20261124T150001Z ===
+=== Backup run: 20261124T151825Z ===
+sending incremental file list
+./
+bokamoso-test.txt
+client1.txt
+lehakoe-test.txt
+
+sent 375 bytes  received 83 bytes  916.00 bytes/sec
+total size is 60  speedup is 0.13
+sending incremental file list
+./
+bokamoso-test.txt
+client1.txt
+lehakoe-test.txt
+
+sent 379 bytes  received 83 bytes  308.00 bytes/sec
+total size is 60  speedup is 0.13
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+9ebb5a0b160467d256cb3c45e019586e27c1b8bf13ae70840550412c10665c2b  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261124T151825Z ===
+=== Backup run: 20261124T151902Z ===
+ABORT: /mnt/clientdata is not mounted. Refusing to sync (would wipe backup via --delete).
+=== End run: 20261124T151902Z ===
+=== Backup run: 20261124T160002Z ===
+sending incremental file list
+./
+
+sent 191 bytes  received 26 bytes  434.00 bytes/sec
+total size is 60  speedup is 0.28
+sending incremental file list
+./
+
+sent 195 bytes  received 26 bytes  88.40 bytes/sec
+total size is 60  speedup is 0.27
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+9ebb5a0b160467d256cb3c45e019586e27c1b8bf13ae70840550412c10665c2b  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261124T160002Z ===
+=== Backup run: 20261124T161009Z ===
+sending incremental file list
+
+sent 184 bytes  received 19 bytes  135.33 bytes/sec
+total size is 60  speedup is 0.30
+sending incremental file list
+
+sent 188 bytes  received 19 bytes  414.00 bytes/sec
+total size is 60  speedup is 0.29
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/bokamoso-test.txt
+9ebb5a0b160467d256cb3c45e019586e27c1b8bf13ae70840550412c10665c2b  /var/backups/clientdata/client1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/backups/clientdata/lehakoe-test.txt
+=== End run: 20261124T161009Z ===
+mpho@ubuntu03:~$

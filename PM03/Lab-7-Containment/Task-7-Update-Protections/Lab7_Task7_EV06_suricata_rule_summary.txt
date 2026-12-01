@@ -1,0 +1,88 @@
+LAB 7 - TASK 7: UPDATE PROTECTIONS
+EV-06: Suricata Custom Rule - Summary and Live Verification
+================================================================
+
+Purpose:
+Add a Suricata detection rule so a future SSH brute-force attempt is
+automatically alerted on, regardless of source IP - complementing the
+Fail2ban jail tightening (EV-01/EV-02), which only protects against
+repeats from a known offender. This rule provides broader,
+source-agnostic detection.
+
+Location discovered:
+- Suricata runs on the Kali Analyst VM (192.168.56.10), not on
+  Ubuntu Server. This matches the intended role of the analyst
+  workstation as the network-monitoring vantage point.
+- Service was found installed but DISABLED/INACTIVE prior to this
+  task - another real gap closed today, not just a config tweak.
+
+Existing rules reviewed (/var/lib/suricata/rules/local.rules):
+- 4 pre-existing rules (SIDs 1000001-1000004) from earlier labs, all
+  hardcoded to the known Kali Attacker IP (192.168.56.102). These do
+  not protect against an unknown future attacker from a different IP.
+
+New rule added (SID 1000005):
+----------------------------------------------------------------------
+alert tcp any any -> $HOME_NET 22 (msg:"LAB Potential SSH Brute Force -
+Multiple Connection Attempts"; flow:to_server; flags:S;
+threshold:type threshold, track by_src, count 5, seconds 60;
+classtype:attempted-recon; sid:1000005; rev:1;)
+----------------------------------------------------------------------
+Design rationale: matches the shape of the actual incident (multiple
+rapid SSH connection attempts, Hydra wordlist) from ANY source IP,
+not just the one already known - directly closing the gap the
+existing IP-specific rules left open.
+
+Steps taken:
+1. Appended new rule to local.rules.
+2. Validated syntax: `suricata -T -c /etc/suricata/suricata.yaml -v`
+   -> "53510 rules successfully loaded, 0 rules failed, 0 rules
+   skipped"; "Configuration provided was successfully loaded."
+3. Enabled and started the service (was previously disabled):
+   `systemctl enable suricata && systemctl start suricata`
+   - Took approximately 82 seconds to reach "active (running)" state
+     (consistent with historical boot times in the service's own
+     journal, given the large rule count of 53,000+) - confirmed via
+     `systemctl status` showing "activating" then "active (running)".
+4. LIVE-FIRE TEST: generated 6 rapid TCP connection attempts to port
+   22 from the Kali Analyst box itself toward Ubuntu Server
+   (192.168.56.107), using `nc -zv -w 1`, to exceed the rule's
+   count=5/seconds=60 threshold.
+5. Confirmed the rule fired in /var/log/suricata/fast.log:
+     11/26/2026-22:53:16.589896 [**] [1:1000005:1] LAB Potential SSH
+     Brute Force - Multiple Connection Attempts [**]
+     [Classification: Attempted Information Leak] [Priority: 2]
+     {TCP} 192.168.56.10:41488 -> 192.168.56.107:22
+6. Exported the full raw fast.log via scp (not just a screenshot,
+   given the file's length), hash-verified both sides:
+     Source (Kali Analyst):      e4ce48503c08e94fcdf42c2629be50ad5e30d39ca365137b7f045ed5b50144b3
+     Destination (Windows):      E4CE48503C08E94FCDF42C2629BE50AD5E30D39CA365137B7F045ED5B50144B3
+   (identical, case-insensitive match confirmed)
+
+Analyst findings:
+- The rule correctly fired using the analyst's OWN machine as the
+  source, proving detection works regardless of which IP attempts
+  the pattern next - not limited to the already-known attacker IP
+  like the pre-existing rules.
+- Suricata being disabled prior to this task is itself a finding
+  worth noting in the final incident report: network-level intrusion
+  detection was not actually active during the original incident,
+  meaning only Fail2ban (host-level) caught the brute force at the
+  time - this rule and the service enablement close that gap for
+  future incidents.
+- This rule is an ALERT-only rule (Suricata running in IDS mode, not
+  inline IPS mode, confirmed in the -T output: "Setting engine mode
+  to IDS mode by default") - it does not itself block traffic. It
+  generates a detection event for the SOC to act on (or feed into a
+  future automated response pipeline), complementing Fail2ban's
+  active blocking at the host level.
+
+MITRE ATT&CK mapping:
+- T1110 (Brute Force) - this detection rule directly targets the
+  network-level pattern of the technique used in this incident,
+  independent of source IP.
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands on Kali Analyst
+  (192.168.56.10), bookended with UTC timestamps. Raw fast.log
+  exported and hash-verified (EV-05).

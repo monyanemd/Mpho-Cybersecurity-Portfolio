@@ -1,0 +1,67 @@
+Khula (Pty) Ltd — Lab 7, Task 1 (Short-Term Containment)
+Evidence: pre-isolation process check on Ubuntu-PM03
+
+Collection method note: this command was run over the live SSH session (mpho@pts/1,
+192.168.56.1) on Ubuntu-PM03 BEFORE the network adapter was disconnected in VirtualBox.
+Once the adapter was disconnected (containment action), the host became unreachable and
+the output could not be exported via scp as usual. This file was transcribed directly from
+the terminal output as pasted into the incident response chat, verbatim, immediately after
+collection. It is not a scp-exported file like other Lab 6/7 evidence; this is disclosed here
+for chain-of-custody honesty.
+
+Command run on Ubuntu-PM03 (as mpho):
+mpho@ubuntu03:~$ ps aux | grep -v '\[' | awk '{print $1, $2, $9, $11, $12, $13}'
+
+Output:
+USER PID START COMMAND
+root 1 10:04 /usr/lib/systemd/systemd --switched-root --system
+root 584 10:04 /usr/sbin/multipathd -d -s
+root 845 10:04 /usr/sbin/auditd
+root 851 10:04 /sbin/audisp-syslog LOG_INFO
+root 1128 10:04 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n
+clamav 1129 10:04 /usr/bin/freshclam -d --foreground=true
+message+ 1130 10:04 @dbus-daemon --system --address=systemd:
+root 1135 10:04 /usr/bin/python3 /usr/bin/fail2ban-server -xf
+root 1137 10:04 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root 1139 10:04 /usr/sbin/apache2 -k start
+root 1143 10:04 /usr/sbin/cron -f -P
+polkitd 1147 10:04 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+root 1159 10:04 /usr/libexec/udisks2/udisksd
+root 1210 10:04 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+_chrony 1241 10:04 /usr/sbin/chronyd -n -F
+root 1277 10:04 /usr/sbin/ModemManager
+syslog 1280 10:04 /usr/sbin/rsyslogd -n -iNONE
+_chrony 1285 10:04 /usr/sbin/chronyd -n -F
+root 1614 10:04 /usr/lib/postfix/sbin/master -w
+postfix 1616 10:04 qmgr -l -t
+root 1642 10:06 login -- mpho
+mpho 1759 10:06 /usr/lib/systemd/systemd --user
+mpho 1763 10:06 (sd-pam)
+mpho 1785 10:06 -bash
+www-data 2361 10:30 /usr/sbin/apache2 -k start
+www-data 2362 10:30 /usr/sbin/apache2 -k start
+www-data 2363 10:30 /usr/sbin/apache2 -k start
+www-data 2364 10:30 /usr/sbin/apache2 -k start
+www-data 2365 10:30 /usr/sbin/apache2 -k start
+root 13939 10:45 /usr/libexec/fwupd/fwupd
+root 13968 10:45 /usr/libexec/upowerd
+root 14489 11:10 /usr/bin/gocryptfs -fg -notifypid=14479
+root 14497 11:10 logger -t gocryptfs-14489-logger
+mpho 16504 14:05 sshd-session: mpho@pts/1
+mpho 16505 14:05 -bash
+systemd+ 17274 14:35 /usr/lib/systemd/systemd-networkd
+root 18354 17:01 /usr/lib/systemd/systemd-logind
+root 18655 17:26 /usr/lib/systemd/systemd-udevd
+systemd+ 18662 17:26 /usr/lib/systemd/systemd-resolved
+root 18767 18:11 /usr/lib/systemd/systemd-journald
+root 18780 18:11 /usr/lib/snapd/snapd
+postfix 18942 18:15 pickup -l -t
+mpho 18947 18:15 ps aux
+mpho 18949 18:15 awk {print $1,
+
+Analyst finding: No process or session belonging to guestuser or svc-sync is present.
+All entries match expected baseline (systemd services, auditd, fail2ban, rsyslog, Apache
+workers from a separate exercise, the gocryptfs vault mount, and the analyst's own
+sessions on tty1 and pts/1). Combined with the prior `who`/`w` check (EV-01), this confirms
+there was no live attacker session or process to forcibly stop at the moment of
+containment — the attacker was not actively inside at the time the host was isolated.

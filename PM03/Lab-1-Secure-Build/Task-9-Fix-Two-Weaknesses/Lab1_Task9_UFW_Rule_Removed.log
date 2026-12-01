@@ -1,0 +1,20 @@
+Host: ubuntu03  Date: 2026-11-23 09:25:28 UTC
+=== BEFORE ===
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] Anywhere                   ALLOW IN    10.0.3.15                 
+[ 3] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+=== ACTION: sudo ufw --force delete 2 (ALLOW IN from 10.0.3.15) ===
+Rule deleted
+=== AFTER ===
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+

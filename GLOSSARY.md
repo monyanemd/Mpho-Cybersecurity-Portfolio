@@ -40,3 +40,7 @@ A lab system with weaknesses introduced on purpose, to be compared against its *
 **Credentialed scan**:
 A vulnerability scan that logs in to the target and so can see inside it.
 _Avoid_: Authenticated scan
+
+**Lab**:
+A numbered unit of tasks in a module that builds on the one before it.
+_Avoid_: **Guide lab** (a different thing)

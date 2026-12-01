@@ -1,0 +1,33 @@
+Khula (Pty) Ltd — Lab 7, Task 3 (Preserve Evidence)
+Evidence: rogue cron job under the unauthorised account, captured before account removal (Task 5)
+
+Command run (as mpho, via sudo):
+date -u
+sudo crontab -l -u svc-sync
+sudo crontab -l -u guestuser
+cat /etc/cron.d/* 2>/dev/null
+date -u
+
+Output (captured 2026-11-26, 18:58:36 UTC):
+Thu Nov 26 06:58:36 PM UTC 2026
+*/15 * * * * /usr/bin/touch /tmp/.svc-sync-heartbeat
+no crontab for guestuser
+0 * * * * root /usr/local/bin/backup-clientdata.sh
+30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/libexec/e2fsprogs/e2scrub_all_cron
+10 3 * * * root test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r
+# /etc/cron.d/php@PHP_VERSION@: crontab fragment for PHP
+# (PHP session-cleanup job, standard distro content, omitted here for brevity)
+09,39 *     * * *     root   [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi
+Thu Nov 26 06:58:36 PM UTC 2026
+
+Analyst finding: the unauthorised account svc-sync has a crontab entry running every 15
+minutes (*/15 * * * *), executing "touch /tmp/.svc-sync-heartbeat" — a persistence/beacon
+mechanism, consistent with the "rogue account + cron job" element of the original incident
+scenario. guestuser (the initially compromised entry-point account) has no crontab, which
+is expected, since it was not used to establish persistence. The remaining /etc/cron.d/
+entries (backup-clientdata.sh, e2scrub filesystem checks, PHP session cleanup) are normal
+baseline jobs, not part of the incident.
+
+MITRE ATT&CK: T1053.003 (Scheduled Task/Job: Cron) — the persistence mechanism, distinct
+from T1110 (Brute Force, the entry technique) and T1078 (Valid Accounts, used to access
+the vault).

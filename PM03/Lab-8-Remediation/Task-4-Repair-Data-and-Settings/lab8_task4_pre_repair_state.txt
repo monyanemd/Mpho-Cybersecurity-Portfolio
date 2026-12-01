@@ -1,0 +1,25 @@
+=== Lab 8 Task 4 - Pre-repair state of client1.txt ===
+Note: reconstructed from terminal transcript (command output was already produced
+and timestamped at 2026-11-29 16:21:56 UTC, before the repair command ran and
+overwrote the live file - no dedicated capture command was run in time).
+
+$ sudo ls -la /mnt/clientdata/
+total 12
+drwxrwx---+ 2 Lehakoe  managers 4096 Nov 26 11:23 .
+drwxr-xr-x  3 root     root     4096 Nov  5 12:54 ..
+-rw-r--r--  1 Bokamoso Bokamoso    0 Nov 24 15:18 bokamoso-test.txt
+-rw-rw-r--  1 1006     1008       76 Nov 26 11:23 client1.txt
+-rw-r--r--  1 Lehakoe  Lehakoe     0 Nov 24 15:18 lehakoe-test.txt
+
+$ sudo stat /mnt/clientdata/client1.txt
+  File: /mnt/clientdata/client1.txt
+  Size: 76              Blocks: 8          IO Block: 4096   regular file
+Device: 0,51    Inode: 1310729     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1006/ UNKNOWN)   Gid: ( 1008/ UNKNOWN)
+Access: 2026-11-29 10:28:33.833060988 +0000
+Modify: 2026-11-26 11:23:49.458165782 +0000
+Change: 2026-11-26 11:23:49.458165782 +0000
+ Birth: -
+
+$ sudo cat /mnt/clientdata/client1.txt
+Client Record 1 - ACCOUNT BALANCE UPDATED: R45,000 (unauthorized edit test)

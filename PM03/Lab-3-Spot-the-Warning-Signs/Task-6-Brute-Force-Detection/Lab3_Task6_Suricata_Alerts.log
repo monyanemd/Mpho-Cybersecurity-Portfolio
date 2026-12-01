@@ -1,0 +1,7 @@
+=== Task 6: Suricata alerts during Hydra brute-force test, 23 Nov 2026 ===
+11/23/2026-16:50:47.975699  [**] [1:1000002:2] LAB ICMP echo from Kali Attacker [**] [Classification: Attempted Information Leak] [Priority: 2] {ICMP} 192.168.56.102:8 -> 192.168.56.107:0
+11/23/2026-16:50:48.982691  [**] [1:1000002:2] LAB ICMP echo from Kali Attacker [**] [Classification: Attempted Information Leak] [Priority: 2] {ICMP} 192.168.56.102:8 -> 192.168.56.107:0
+11/23/2026-16:52:10.745994  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:43910 -> 192.168.56.107:22
+11/23/2026-16:52:30.771735  [**] [1:1000003:2] LAB SYN flood/scan 15+ SYNs from Kali Attacker [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.56.102:42206 -> 192.168.56.107:22
+11/23/2026-16:55:57.545344  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:35122 -> 192.168.56.107:22
+11/23/2026-16:57:30.596738  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:54234 -> 192.168.56.107:22

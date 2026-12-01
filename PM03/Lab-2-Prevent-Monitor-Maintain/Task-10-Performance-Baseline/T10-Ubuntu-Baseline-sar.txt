@@ -1,0 +1,621 @@
+Linux 7.0.0-43-generic (ubuntu03) 	11/22/2026 	_x86_64_	(2 CPU)
+
+07:58:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+07:58:52 PM     all      0.04      0.00      2.65      0.04      0.00     97.27
+
+07:58:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+07:58:52 PM   2504280   2991752    220088      6.32     33260    653752    510452      6.82    716564     69836       668
+
+07:58:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+07:58:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+07:58:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+07:58:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+07:58:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+07:58:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+07:58:52 PM      0.20      0.00      1.73      0.00      8.67      0.00      3.33      0.07 sda
+07:58:52 PM      0.40      0.00      1.73      0.00      4.33      0.00      2.58      0.07 ubuntu--vg-ubuntu--lv
+
+07:58:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+07:58:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+07:58:52 PM      0.10      0.10      0.02      0.02      0.00      0.00      0.00      0.00 enp0s3
+07:58:52 PM      3.27      3.23      0.29      0.28      0.00      0.00      0.00      0.00 enp0s8
+
+07:58:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+07:59:22 PM     all      0.02      0.00      2.64      0.09      0.00     97.25
+
+07:58:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+07:59:22 PM   2504280   2991776    220068      6.32     33280    653752    510452      6.82    714204     69860        36
+
+07:58:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+07:59:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+07:59:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+07:59:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+07:59:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+07:59:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+07:59:22 PM      4.73      0.00     23.86      0.00      5.04      0.02      3.58      0.37 sda
+07:59:22 PM      5.23      0.00     23.86      0.00      4.56      0.02      3.87      0.37 ubuntu--vg-ubuntu--lv
+
+07:58:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+07:59:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+07:59:22 PM      0.10      0.10      0.02      0.02      0.00      0.00      0.00      0.00 enp0s3
+07:59:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+07:59:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+07:59:52 PM     all      0.04      0.00      2.84      0.07      0.00     97.05
+
+07:59:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+07:59:52 PM   2504280   2991796    220048      6.32     33296    653756    510452      6.82    714196     69880       260
+
+07:59:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+07:59:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+07:59:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+07:59:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+07:59:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+07:59:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+07:59:52 PM      0.37      0.00      2.40      0.00      6.55      0.00      6.91      0.14 sda
+07:59:52 PM      0.60      0.00      2.40      0.00      4.00      0.00      5.33      0.14 ubuntu--vg-ubuntu--lv
+
+07:59:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+07:59:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+07:59:52 PM      0.03      0.07      0.00      0.01      0.00      0.00      0.03      0.00 enp0s3
+07:59:52 PM      3.53      3.60      0.31      0.40      0.00      0.00      0.00      0.00 enp0s8
+
+07:59:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:00:22 PM     all      0.09      0.00      3.05      0.07      0.00     96.78
+
+07:59:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:00:22 PM   2504028   2991592    220232      6.33     33324    653780    510452      6.82    714204     69928        56
+
+07:59:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:00:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:00:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:00:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:00:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:00:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:00:22 PM      6.03      0.00     32.93      0.00      5.46      0.03      4.20      0.61 sda
+08:00:22 PM      6.80      0.00     32.93      0.00      4.84      0.03      4.69      0.62 ubuntu--vg-ubuntu--lv
+
+07:59:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:00:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:00:22 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:00:22 PM      0.53      0.60      0.03      0.39      0.00      0.00      0.00      0.00 enp0s8
+
+08:00:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:00:52 PM     all      0.15      0.00      3.11      0.20      0.00     96.54
+
+08:00:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:00:52 PM   2504996   2994432    217204      6.24     33668    655224    518648      6.93    713644     71716       544
+
+08:00:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:00:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:00:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:00:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:00:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:00:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:00:52 PM      3.17     57.47      7.33      0.00     20.46      0.01      3.38      0.67 sda
+08:00:52 PM      6.07     57.47      7.33      0.00     10.68      0.02      2.77      0.70 ubuntu--vg-ubuntu--lv
+
+08:00:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:00:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:00:52 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:00:52 PM      0.33      0.40      0.04      0.20      0.00      0.00      0.00      0.00 enp0s8
+
+08:00:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:01:22 PM     all      0.07      0.00      3.20      0.15      0.00     96.57
+
+08:00:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:01:22 PM   2505008   2994524    217064      6.24     33720    655244    520208      6.95    714672     71784       624
+
+08:00:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:01:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:01:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:01:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:01:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:01:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:01:22 PM      4.40      0.67     25.73      0.00      6.00      0.02      3.41      0.53 sda
+08:01:22 PM      5.50      0.67     25.73      0.00      4.80      0.02      3.25      0.54 ubuntu--vg-ubuntu--lv
+
+08:00:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:01:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:01:22 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:01:22 PM      0.40      0.43      0.03      0.21      0.00      0.00      0.00      0.00 enp0s8
+
+08:01:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:01:52 PM     all      0.04      0.00      2.95      0.11      0.00     96.90
+
+08:01:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:01:52 PM   2504756   2994292    217296      6.24     33740    655244    518648      6.93    713652     71808       276
+
+08:01:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:01:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:01:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:01:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:01:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:01:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:01:52 PM      4.27      0.00     23.87      0.00      5.59      0.02      3.70      0.43 sda
+08:01:52 PM      4.97      0.00     23.87      0.00      4.81      0.02      4.04      0.43 ubuntu--vg-ubuntu--lv
+
+08:01:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:01:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:01:52 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:01:52 PM      0.13      0.13      0.01      0.03      0.00      0.00      0.00      0.00 enp0s8
+
+08:01:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:02:22 PM     all      0.02      0.00      2.99      0.07      0.00     96.92
+
+08:01:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:02:22 PM   2504756   2994292    217280      6.24     33756    655244    518648      6.93    713652     71808        20
+
+08:01:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:02:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:02:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:02:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:02:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:02:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:02:22 PM      2.10      0.00     10.40      0.00      4.95      0.01      5.44      0.31 sda
+08:02:22 PM      2.30      0.00     10.40      0.00      4.52      0.01      6.13      0.31 ubuntu--vg-ubuntu--lv
+
+08:01:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:02:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:02:22 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:02:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:02:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:02:52 PM     all      0.02      0.00      2.52      0.06      0.00     97.40
+
+08:02:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:02:52 PM   2504756   2994292    217268      6.24     33764    655248    518648      6.93    713652     71808         8
+
+08:02:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:02:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:02:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:02:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:02:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:02:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:02:52 PM      0.20      0.00      1.07      0.00      5.33      0.00      4.33      0.06 sda
+08:02:52 PM      0.27      0.00      1.07      0.00      4.00      0.00      3.50      0.06 ubuntu--vg-ubuntu--lv
+
+08:02:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:02:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:02:52 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:02:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:02:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:03:22 PM     all      0.04      0.00      2.91      0.07      0.00     96.98
+
+08:02:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:03:22 PM   2504756   2994292    217260      6.24     33772    655248    518648      6.93    713652     71808        12
+
+08:02:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:03:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:03:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:03:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:03:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:03:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:03:22 PM      0.10      0.00      0.93      0.00      9.33      0.00      6.00      0.06 sda
+08:03:22 PM      0.23      0.00      0.93      0.00      4.00      0.00      3.57      0.06 ubuntu--vg-ubuntu--lv
+
+08:02:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:03:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:03:22 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:03:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:03:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:03:52 PM     all      0.02      0.00      2.87      0.06      0.00     97.05
+
+08:03:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:03:52 PM   2504756   2994292    217252      6.24     33780    655248    518648      6.93    713652     71808         4
+
+08:03:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:03:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:03:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:03:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:03:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:03:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:03:52 PM      0.17      0.00      0.80      0.00      4.80      0.00      5.60      0.07 sda
+08:03:52 PM      0.20      0.00      0.80      0.00      4.00      0.00      4.83      0.07 ubuntu--vg-ubuntu--lv
+
+08:03:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:03:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:03:52 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:03:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:03:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:04:22 PM     all      0.04      0.00      2.95      0.07      0.00     96.94
+
+08:03:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:04:22 PM   2504756   2994292    217240      6.24     33788    655252    518648      6.93    713652     71808        12
+
+08:03:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:04:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:04:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:04:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:04:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:04:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:04:22 PM      0.10      0.00      0.93      0.00      9.33      0.00      7.67      0.08 sda
+08:04:22 PM      0.23      0.00      0.93      0.00      4.00      0.00      4.29      0.08 ubuntu--vg-ubuntu--lv
+
+08:03:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:04:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:04:22 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:04:22 PM      0.00      0.03      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:04:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:04:52 PM     all      0.02      0.00      2.96      0.06      0.00     96.96
+
+08:04:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:04:52 PM   2504756   2994292    217232      6.24     33796    655252    518648      6.93    713652     71808         4
+
+08:04:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:04:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:04:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:04:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:04:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:04:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:04:52 PM      0.17      0.00      0.80      0.00      4.80      0.00      3.60      0.04 sda
+08:04:52 PM      0.20      0.00      0.80      0.00      4.00      0.00      3.00      0.04 ubuntu--vg-ubuntu--lv
+
+08:04:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:04:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:04:52 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:04:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:04:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:05:22 PM     all      0.02      0.00      2.98      0.04      0.00     96.96
+
+08:04:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:05:22 PM   2504756   2994292    217220      6.24     33804    655256    518648      6.93    713652     71808        12
+
+08:04:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:05:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:05:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:05:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:05:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:05:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:05:22 PM      0.10      0.00      0.93      0.00      9.33      0.00      6.00      0.06 sda
+08:05:22 PM      0.23      0.00      0.93      0.00      4.00      0.00      2.86      0.06 ubuntu--vg-ubuntu--lv
+
+08:04:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:05:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:05:22 PM      0.13      0.13      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:05:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:05:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:05:52 PM     all      0.04      0.00      2.86      0.11      0.00     96.99
+
+08:05:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:05:52 PM   2504756   2994396    217196      6.24     33828    655256    518648      6.93    713588     71912        12
+
+08:05:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:05:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:05:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:05:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:05:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:05:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:05:52 PM      0.43      0.00      1.87      0.00      4.31      0.00      3.38      0.11 sda
+08:05:52 PM      0.53      0.00      1.87      0.00      3.50      0.00      2.69      0.12 ubuntu--vg-ubuntu--lv
+
+08:05:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:05:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:05:52 PM      0.07      0.07      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:05:52 PM      0.10      0.10      0.02      0.01      0.00      0.00      0.00      0.00 enp0s8
+
+08:05:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:06:22 PM     all      0.04      0.00      2.74      0.02      0.00     97.20
+
+08:05:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:06:22 PM   2504756   2994396    217188      6.24     33836    655256    518648      6.93    713588     71912         0
+
+08:05:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:06:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:06:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:06:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:06:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:06:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:06:22 PM      0.13      0.00      0.93      0.00      7.00      0.00      3.00      0.04 sda
+08:06:22 PM      0.23      0.00      0.93      0.00      4.00      0.00      2.43      0.04 ubuntu--vg-ubuntu--lv
+
+08:05:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:06:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:06:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s3
+08:06:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:06:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:06:52 PM     all      0.02      0.00      2.87      0.06      0.00     97.06
+
+08:06:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:06:52 PM   2504756   2994396    217176      6.24     33844    655260    518648      6.93    713588     71912        12
+
+08:06:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:06:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:06:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:06:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:06:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:06:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:06:52 PM      0.07      0.00      0.40      0.00      6.00      0.00      6.50      0.04 sda
+08:06:52 PM      0.10      0.00      0.40      0.00      4.00      0.00      4.33      0.04 ubuntu--vg-ubuntu--lv
+
+08:06:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:06:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:06:52 PM      0.23      0.27      0.04      0.05      0.00      0.00      0.03      0.00 enp0s3
+08:06:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:06:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:07:22 PM     all      0.06      0.00      2.77      0.07      0.00     97.10
+
+08:06:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:07:22 PM   2504756   2994396    217168      6.24     33852    655260    518648      6.93    713588     71912         0
+
+08:06:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:07:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:07:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:07:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:07:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:07:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:07:22 PM      0.20      0.00      1.33      0.00      6.67      0.00      4.50      0.08 sda
+08:07:22 PM      0.33      0.00      1.33      0.00      4.00      0.00      3.30      0.08 ubuntu--vg-ubuntu--lv
+
+08:06:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:07:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:07:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s3
+08:07:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:07:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:07:52 PM     all      0.04      0.00      3.00      0.07      0.00     96.89
+
+08:07:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:07:52 PM   2504756   2994396    217156      6.24     33860    655264    518648      6.93    713588     71912        12
+
+08:07:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:07:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:07:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:07:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:07:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:07:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:07:52 PM      0.07      0.00      0.40      0.00      6.00      0.00      9.50      0.06 sda
+08:07:52 PM      0.10      0.00      0.40      0.00      4.00      0.00      7.00      0.06 ubuntu--vg-ubuntu--lv
+
+08:07:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:07:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:07:52 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:07:52 PM      0.03      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:07:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:08:22 PM     all      0.02      0.00      2.97      0.06      0.00     96.96
+
+08:07:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:08:22 PM   2504756   2994396    217148      6.24     33868    655264    518648      6.93    713592     71912         0
+
+08:07:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:08:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:08:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:08:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:08:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:08:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:08:22 PM      0.20      0.00      1.33      0.00      6.67      0.00      6.83      0.10 sda
+08:08:22 PM      0.33      0.00      1.33      0.00      4.00      0.00      4.30      0.10 ubuntu--vg-ubuntu--lv
+
+08:07:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:08:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:08:22 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:08:22 PM      0.07      0.00      0.01      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:08:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:08:52 PM     all      0.02      0.00      2.81      0.06      0.00     97.12
+
+08:08:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:08:52 PM   2504756   2994396    217140      6.24     33876    655264    518648      6.93    713592     71912         8
+
+08:08:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:08:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:08:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:08:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:08:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:08:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:08:52 PM      0.07      0.00      0.40      0.00      6.00      0.00      8.00      0.05 sda
+08:08:52 PM      0.10      0.00      0.40      0.00      4.00      0.00      5.00      0.05 ubuntu--vg-ubuntu--lv
+
+08:08:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:08:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:08:52 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:08:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:08:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:09:22 PM     all      0.00      0.00      2.60      0.07      0.00     97.33
+
+08:08:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:09:22 PM   2504756   2994400    217124      6.24     33884    655268    518648      6.93    713592     71912         0
+
+08:08:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:09:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:09:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:09:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:09:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:09:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:09:22 PM      0.20      0.00      1.33      0.00      6.67      0.00      4.50      0.07 sda
+08:09:22 PM      0.33      0.00      1.33      0.00      4.00      0.00      2.70      0.07 ubuntu--vg-ubuntu--lv
+
+08:08:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:09:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:09:22 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:09:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:09:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:09:52 PM     all      0.04      0.00      2.85      0.06      0.00     97.05
+
+08:09:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:09:52 PM   2504756   2994400    217116      6.24     33892    655268    518648      6.93    713592     71912         8
+
+08:09:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:09:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:09:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:09:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:09:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:09:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:09:52 PM      0.07      0.00      0.40      0.00      6.00      0.00      7.50      0.05 sda
+08:09:52 PM      0.10      0.00      0.40      0.00      4.00      0.00      5.67      0.05 ubuntu--vg-ubuntu--lv
+
+08:09:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:09:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:09:52 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:09:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:09:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:10:22 PM     all      0.11      0.00      3.09      0.09      0.00     96.71
+
+08:09:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:10:22 PM   2504756   2994532    217024      6.24     33924    655288    518648      6.93    713568     72036       792
+
+08:09:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:10:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:10:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:10:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:10:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:10:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:10:22 PM      0.40      0.00      3.73      0.00      9.33      0.00      4.92      0.19 sda
+08:10:22 PM      0.93      0.00      3.73      0.00      4.00      0.00      2.89      0.19 ubuntu--vg-ubuntu--lv
+
+08:09:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:10:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:10:22 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:10:22 PM      0.83      0.67      0.06      0.39      0.00      0.00      0.00      0.00 enp0s8
+
+08:10:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:10:52 PM     all      0.04      0.00      3.21      0.09      0.00     96.66
+
+08:10:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:10:52 PM   2504756   2994556    217000      6.24     33944    655292    518648      6.93    713592     72060        48
+
+08:10:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:10:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:10:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:10:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:10:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:10:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:10:52 PM      5.23      0.00     27.87      0.00      5.32      0.02      2.86      0.38 sda
+08:10:52 PM      5.73      0.00     27.87      0.00      4.86      0.02      3.56      0.41 ubuntu--vg-ubuntu--lv
+
+08:10:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:10:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:10:52 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:10:52 PM      0.20      0.10      0.03      0.01      0.00      0.00      0.00      0.00 enp0s8
+
+08:10:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:11:22 PM     all      0.02      0.00      2.98      0.07      0.00     96.92
+
+08:10:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:11:22 PM   2504756   2994556    216992      6.23     33952    655292    518648      6.93    713592     72060         0
+
+08:10:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:11:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:11:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:11:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:11:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:11:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:11:22 PM      0.43      0.00      2.53      0.00      5.85      0.00      5.85      0.09 sda
+08:11:22 PM      0.63      0.00      2.53      0.00      4.00      0.00      4.58      0.09 ubuntu--vg-ubuntu--lv
+
+08:10:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:11:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:11:22 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:11:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:11:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:11:52 PM     all      0.02      0.00      2.93      0.06      0.00     97.00
+
+08:11:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:11:52 PM   2504756   2994556    216980      6.23     33960    655296    518648      6.93    713592     72060        12
+
+08:11:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:11:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:11:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:11:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:11:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:11:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:11:52 PM      0.07      0.00      0.40      0.00      6.00      0.00      8.50      0.06 sda
+08:11:52 PM      0.10      0.00      0.40      0.00      4.00      0.00      6.67      0.06 ubuntu--vg-ubuntu--lv
+
+08:11:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:11:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:11:52 PM      0.17      0.17      0.03      0.03      0.00      0.00      0.00      0.00 enp0s3
+08:11:52 PM      0.10      0.00      0.01      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:11:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:12:22 PM     all      0.04      0.00      3.04      0.06      0.00     96.87
+
+08:11:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:12:22 PM   2504756   2994556    216972      6.23     33968    655296    518648      6.93    713592     72060         0
+
+08:11:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:12:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:12:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:12:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:12:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:12:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:12:22 PM      0.20      0.00      1.33      0.00      6.67      0.00      3.83      0.06 sda
+08:12:22 PM      0.33      0.00      1.33      0.00      4.00      0.00      3.20      0.06 ubuntu--vg-ubuntu--lv
+
+08:11:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:12:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:12:22 PM      0.03      0.03      0.01      0.01      0.00      0.00      0.00      0.00 enp0s3
+08:12:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:12:22 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:12:52 PM     all      0.04      0.00      2.99      0.06      0.00     96.91
+
+08:12:22 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:12:52 PM   2504756   2994556    216964      6.23     33976    655296    518648      6.93    713592     72060         8
+
+08:12:22 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:12:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:12:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:12:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:12:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:12:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:12:52 PM      0.07      0.00      0.40      0.00      6.00      0.00      3.00      0.02 sda
+08:12:52 PM      0.10      0.00      0.40      0.00      4.00      0.00      2.67      0.02 ubuntu--vg-ubuntu--lv
+
+08:12:22 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:12:52 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:12:52 PM      0.10      0.10      0.02      0.02      0.00      0.00      0.00      0.00 enp0s3
+08:12:52 PM      0.00      0.03      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+08:12:52 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+08:13:22 PM     all      0.02      0.00      2.88      0.06      0.00     97.05
+
+08:12:52 PM kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+08:13:22 PM   2504756   2994556    216952      6.23     33984    655300    518648      6.93    713592     72060         0
+
+08:12:52 PM       tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+08:13:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+08:13:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+08:13:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+08:13:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+08:13:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+08:13:22 PM      0.20      0.00      1.33      0.00      6.67      0.00      4.17      0.07 sda
+08:13:22 PM      0.33      0.00      1.33      0.00      4.00      0.00      2.90      0.07 ubuntu--vg-ubuntu--lv
+
+08:12:52 PM   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+08:13:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+08:13:22 PM      0.10      0.10      0.02      0.02      0.00      0.00      0.00      0.00 enp0s3
+08:13:22 PM      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 enp0s8
+
+Average:        CPU     %user     %nice   %system   %iowait    %steal     %idle
+Average:        all      0.04      0.00      2.91      0.07      0.00     96.98
+
+Average:    kbmemfree   kbavail kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+Average:      2504701   2994055    217535      6.25     33773    655064    517607      6.92    713804     71636       115
+
+Average:          tps     rkB/s     wkB/s     dkB/s   areq-sz    aqu-sz     await     %util DEV
+Average:         0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop0
+Average:         0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop1
+Average:         0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop2
+Average:         0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop3
+Average:         0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 loop4
+Average:         1.14      1.94      5.99      0.00      6.97      0.01      3.86      0.17 sda
+Average:         1.45      1.94      5.99      0.00      5.46      0.01      3.83      0.17 ubuntu--vg-ubuntu--lv
+
+Average:      rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil IFACE
+Average:         0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00 lo
+Average:         0.10      0.10      0.02      0.02      0.00      0.00      0.00      0.00 enp0s3
+Average:         0.32      0.31      0.03      0.06      0.00      0.00      0.00      0.00 enp0s8

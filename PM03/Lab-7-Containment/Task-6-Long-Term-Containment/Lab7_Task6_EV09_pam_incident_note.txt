@@ -1,0 +1,75 @@
+LAB 7 - TASK 6: LONG-TERM CONTAINMENT
+EV-09: PAM common-auth Configuration Error and Correction (2026-11-27 to 2026-11-29)
+================================================================
+
+Purpose:
+Document a genuine configuration error introduced during this lab's
+Task 6 hardening work, how it was diagnosed, and its correction -
+retained for chain-of-custody honesty and as a troubleshooting
+lesson, per this project's "never invent results" standing rule.
+
+What happened:
+During the original Task 6 pam_faillock wiring, the following lines
+were inserted into /etc/pam.d/common-auth:
+  line 17: auth required pam_faillock.so preauth
+  line 19: auth [default=die] pam_faillock.so authfail
+The pre-existing line 18 (auth [success=1 default=ignore] pam_unix.so
+nullok) was NOT updated to account for the newly inserted line. The
+"success=1" value tells PAM to skip forward 1 module on a successful
+password check - which, before the insertion, correctly skipped past
+the single intervening pam_deny.so line to reach pam_permit.so. After
+the insertion, skipping only 1 module landed on pam_deny.so (a
+"requisite" module that always denies) instead of skipping past it.
+
+Effect: EVERY login and sudo attempt failed, including with the
+correct password, from the moment this edit was made. The symptom
+(an immediate "sudo: PAM error: Permission denied" on any attempt)
+was indistinguishable at first glance from a genuine account lockout
+or a wrong password, and was misdiagnosed as such for several hours.
+
+Diagnosis:
+The true cause was found only by auditing the PAM edit itself line by
+line, rather than continuing to assume the password was wrong. Once
+isolated to line 18's stale "success=1" value, the fix was a single
+targeted correction.
+
+Fix applied:
+  sudo sed -i '18s/success=1/success=2/' /etc/pam.d/common-auth
+
+Verification (captured this session, 2026-11-29):
+----------------------------------------------------------------------
+Sun Nov 29 12:56:35 PM UTC 2026
+     1  #
+     2  # /etc/pam.d/common-auth - authentication settings common to all services
+    [... full file header unchanged ...]
+    16  # here are the per-package modules (the "Primary" block)
+    17  auth required pam_faillock.so preauth
+    18  auth    [success=2 default=ignore]      pam_unix.so nullok
+    19  auth [default=die] pam_faillock.so authfail
+    20  # here's the fallback if no module succeeds
+    21  auth    requisite                       pam_deny.so
+    25  auth    required                        pam_permit.so
+    27  auth    optional                        pam_cap.so
+Sun Nov 29 12:56:40 PM UTC 2026
+----------------------------------------------------------------------
+Line 18 now correctly reads "success=2", matching the two
+intervening modules (lines 19 pam_faillock authfail path aside -
+the skip count correctly bypasses pam_deny.so at line 21 to reach
+pam_permit.so at line 25 on a successful authentication).
+Confirmed working: SSH login with the correct password and `sudo
+whoami` both succeeded cleanly after this fix.
+
+Lesson carried forward:
+When login/sudo authentication breaks immediately after a PAM stack
+edit, audit the edit itself (especially any "success=N" skip count
+on an unrelated line) before assuming a credential problem.
+
+MITRE ATT&CK mapping:
+- Not applicable - this was an analyst-introduced configuration
+  defect during defensive hardening, not an attacker technique.
+  Correcting it restores the intended pam_faillock control, which
+  mitigates against a repeat of T1110 (Brute Force).
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal command via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps, 2026-11-29.

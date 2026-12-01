@@ -1,0 +1,163 @@
+2026-11-16T21:03:48-05:00 ubuntu03 sshd-session[1669]: error: mm_reap: child terminated by signal 15
+2026-11-16T21:03:48-05:00 ubuntu03 sshd-session[1669]: pam_unix(sshd:session): session closed for user mpho
+2026-11-17T11:36:35-05:00 ubuntu03 sshd-session[13712]: banner exchange: Connection from 192.168.56.108 port 37436: invalid format
+2026-11-17T11:36:37-05:00 ubuntu03 sshd-session[13890]: banner exchange: Connection from 192.168.56.108 port 59184: invalid format
+2026-11-17T11:36:41-05:00 ubuntu03 sshd-session[14407]: error: Protocol major versions differ: 2 vs. 1
+2026-11-17T11:36:41-05:00 ubuntu03 sshd-session[14406]: error: Protocol major versions differ: 2 vs. 1
+2026-11-17T11:36:41-05:00 ubuntu03 sshd-session[14406]: banner exchange: Connection from 192.168.56.108 port 38222: could not read protocol version
+2026-11-17T11:36:41-05:00 ubuntu03 sshd-session[14407]: banner exchange: Connection from 192.168.56.108 port 38224: could not read protocol version
+2026-11-17T11:36:41-05:00 ubuntu03 sshd-session[14411]: Unable to negotiate with 192.168.56.108 port 38238: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:36:41-05:00 ubuntu03 sshd-session[14413]: Unable to negotiate with 192.168.56.108 port 38246: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:36:42-05:00 ubuntu03 sshd-session[14415]: Unable to negotiate with 192.168.56.108 port 38258: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:36:42-05:00 ubuntu03 sshd-session[14417]: Unable to negotiate with 192.168.56.108 port 38266: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:36:42-05:00 ubuntu03 sshd-session[14419]: Unable to negotiate with 192.168.56.108 port 38276: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:36:42-05:00 ubuntu03 sshd-session[14421]: Unable to negotiate with 192.168.56.108 port 38288: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:42:06-05:00 ubuntu03 sshd-session[14446]: Connection closed by 192.168.56.108 port 33434
+2026-11-17T11:42:11-05:00 ubuntu03 sshd-session[14447]: error: Protocol major versions differ: 2 vs. 1
+2026-11-17T11:42:11-05:00 ubuntu03 sshd-session[14447]: banner exchange: Connection from 192.168.56.108 port 33438: could not read protocol version
+2026-11-17T11:42:11-05:00 ubuntu03 sshd-session[14448]: error: Protocol major versions differ: 2 vs. 1
+2026-11-17T11:42:11-05:00 ubuntu03 sshd-session[14448]: banner exchange: Connection from 192.168.56.108 port 33450: could not read protocol version
+2026-11-17T11:42:11-05:00 ubuntu03 sshd-session[14449]: Unable to negotiate with 192.168.56.108 port 33462: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:42:11-05:00 ubuntu03 sshd-session[14451]: Unable to negotiate with 192.168.56.108 port 33468: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:42:11-05:00 ubuntu03 sshd-session[14453]: Unable to negotiate with 192.168.56.108 port 33482: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:42:12-05:00 ubuntu03 sshd-session[14455]: Unable to negotiate with 192.168.56.108 port 33498: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:42:12-05:00 ubuntu03 sshd-session[14457]: Unable to negotiate with 192.168.56.108 port 33512: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:42:12-05:00 ubuntu03 sshd-session[14459]: Unable to negotiate with 192.168.56.108 port 33516: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:45:29-05:00 ubuntu03 sshd-session[14466]: Connection closed by 192.168.56.108 port 52324
+2026-11-17T11:45:33-05:00 ubuntu03 sshd-session[14468]: error: Protocol major versions differ: 2 vs. 1
+2026-11-17T11:45:33-05:00 ubuntu03 sshd-session[14468]: banner exchange: Connection from 192.168.56.108 port 52342: could not read protocol version
+2026-11-17T11:45:33-05:00 ubuntu03 sshd-session[14467]: error: Protocol major versions differ: 2 vs. 1
+2026-11-17T11:45:33-05:00 ubuntu03 sshd-session[14467]: banner exchange: Connection from 192.168.56.108 port 52340: could not read protocol version
+2026-11-17T11:45:33-05:00 ubuntu03 sshd-session[14469]: Unable to negotiate with 192.168.56.108 port 52346: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:45:34-05:00 ubuntu03 sshd-session[14471]: Unable to negotiate with 192.168.56.108 port 52354: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:45:34-05:00 ubuntu03 sshd-session[14473]: Unable to negotiate with 192.168.56.108 port 52362: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:45:34-05:00 ubuntu03 sshd-session[14475]: Unable to negotiate with 192.168.56.108 port 52374: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:45:35-05:00 ubuntu03 sshd-session[14477]: Unable to negotiate with 192.168.56.108 port 52386: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T11:45:35-05:00 ubuntu03 sshd-session[14479]: Unable to negotiate with 192.168.56.108 port 52400: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-17T13:41:44-05:00 ubuntu03 sshd-session[1937]: Accepted password for mpho from 192.168.56.10 port 47088 ssh2
+2026-11-17T13:41:44-05:00 ubuntu03 sshd-session[1937]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-17T13:46:49-05:00 ubuntu03 sshd-session[2026]: Connection closed by 192.168.56.1 port 53204
+2026-11-17T13:51:06-05:00 ubuntu03 sshd-session[2069]: Connection closed by 192.168.56.1 port 62813
+2026-11-17T13:52:46-05:00 ubuntu03 sshd-session[2072]: Connection closed by 192.168.56.1 port 51117
+2026-11-17T14:08:40-05:00 ubuntu03 sshd-session[1995]: Received disconnect from 192.168.56.10 port 47088:11: disconnected by user
+2026-11-17T14:08:40-05:00 ubuntu03 sshd-session[1995]: Disconnected from user mpho 192.168.56.10 port 47088
+2026-11-17T14:08:40-05:00 ubuntu03 sshd-session[1937]: pam_unix(sshd:session): session closed for user mpho
+2026-11-17T14:08:40-05:00 ubuntu03 sshd-session[1937]: syslogin_perform_logout: logout() returned an error
+2026-11-17T22:15:51-05:00 ubuntu03 sshd-session[5908]: Accepted password for mpho from 192.168.56.10 port 43390 ssh2
+2026-11-17T22:15:51-05:00 ubuntu03 sshd-session[5908]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-17T22:54:23-05:00 ubuntu03 sshd-session[6009]: Received disconnect from 192.168.56.10 port 43390:11: disconnected by user
+2026-11-17T22:54:23-05:00 ubuntu03 sshd-session[6009]: Disconnected from user mpho 192.168.56.10 port 43390
+2026-11-17T22:54:23-05:00 ubuntu03 sshd-session[5908]: pam_unix(sshd:session): session closed for user mpho
+2026-11-17T22:54:23-05:00 ubuntu03 sshd-session[5908]: syslogin_perform_logout: logout() returned an error
+2026-11-18T09:29:44-05:00 ubuntu03 sshd-session[2647]: Accepted password for mpho from 192.168.56.1 port 53120 ssh2
+2026-11-18T09:29:44-05:00 ubuntu03 sshd-session[2647]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-18T09:33:50-05:00 ubuntu03 sshd-session[2740]: Connection closed by 192.168.56.10 port 46441
+2026-11-18T09:33:56-05:00 ubuntu03 sshd-session[2749]: Unable to negotiate with 192.168.56.10 port 53568: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-18T10:54:23-05:00 ubuntu03 sshd-session[3644]: Connection closed by 192.168.56.10 port 41869
+2026-11-18T10:54:23-05:00 ubuntu03 sshd-session[3645]: Unable to negotiate with 192.168.56.10 port 48544: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256 [preauth]
+2026-11-18T12:37:38-05:00 ubuntu03 sshd-session[2647]: error: mm_reap: child terminated by signal 15
+2026-11-18T12:37:38-05:00 ubuntu03 sshd-session[2647]: pam_unix(sshd:session): session closed for user mpho
+2026-11-18T12:38:00-05:00 ubuntu03 sshd-session[1637]: Accepted password for mpho from 192.168.56.1 port 51880 ssh2
+2026-11-18T12:38:00-05:00 ubuntu03 sshd-session[1637]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-18T13:20:22-05:00 ubuntu03 sshd-session[43174]: Accepted password for mpho from 192.168.56.1 port 50072 ssh2
+2026-11-18T13:20:22-05:00 ubuntu03 sshd-session[43174]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-18T13:20:23-05:00 ubuntu03 sshd-session[43280]: Received disconnect from 192.168.56.1 port 50072:11: disconnected by user
+2026-11-18T13:20:23-05:00 ubuntu03 sshd-session[43280]: Disconnected from user mpho 192.168.56.1 port 50072
+2026-11-18T13:20:23-05:00 ubuntu03 sshd-session[43174]: pam_unix(sshd:session): session closed for user mpho
+2026-11-18T13:21:36-05:00 ubuntu03 sshd-session[43296]: Accepted password for mpho from 192.168.56.1 port 50077 ssh2
+2026-11-18T13:21:36-05:00 ubuntu03 sshd-session[43296]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-18T13:21:37-05:00 ubuntu03 sshd-session[43354]: Received disconnect from 192.168.56.1 port 50077:11: disconnected by user
+2026-11-18T13:21:37-05:00 ubuntu03 sshd-session[43354]: Disconnected from user mpho 192.168.56.1 port 50077
+2026-11-18T13:21:37-05:00 ubuntu03 sshd-session[43296]: pam_unix(sshd:session): session closed for user mpho
+2026-11-18T13:22:28-05:00 ubuntu03 sshd-session[43368]: Accepted password for mpho from 192.168.56.1 port 51170 ssh2
+2026-11-18T13:22:28-05:00 ubuntu03 sshd-session[43368]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-18T13:22:29-05:00 ubuntu03 sshd-session[43417]: Received disconnect from 192.168.56.1 port 51170:11: disconnected by user
+2026-11-18T13:22:29-05:00 ubuntu03 sshd-session[43417]: Disconnected from user mpho 192.168.56.1 port 51170
+2026-11-18T13:22:29-05:00 ubuntu03 sshd-session[43368]: pam_unix(sshd:session): session closed for user mpho
+2026-11-18T14:05:01-05:00 ubuntu03 sshd-session[43571]: Accepted password for mpho from 192.168.56.1 port 63214 ssh2
+2026-11-18T14:05:01-05:00 ubuntu03 sshd-session[43571]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-18T14:05:02-05:00 ubuntu03 sshd-session[43630]: Received disconnect from 192.168.56.1 port 63214:11: disconnected by user
+2026-11-18T14:05:02-05:00 ubuntu03 sshd-session[43630]: Disconnected from user mpho 192.168.56.1 port 63214
+2026-11-18T14:05:02-05:00 ubuntu03 sshd-session[43571]: pam_unix(sshd:session): session closed for user mpho
+2026-11-22T18:06:26-05:00 ubuntu03 sshd-session[1724]: Accepted password for mpho from 192.168.56.1 port 54873 ssh2
+2026-11-22T18:06:26-05:00 ubuntu03 sshd-session[1724]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-22T19:02:09.422848+00:00 ubuntu03 sshd-session[2738]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.1  user=mpho
+2026-11-22T19:02:11.000434+00:00 ubuntu03 sshd-session[2738]: Failed password for mpho from 192.168.56.1 port 51391 ssh2
+2026-11-22T19:02:19.945713+00:00 ubuntu03 sshd-session[2738]: Accepted password for mpho from 192.168.56.1 port 51391 ssh2
+2026-11-22T19:02:19.953346+00:00 ubuntu03 sshd-session[2738]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-22T19:02:22.602288+00:00 ubuntu03 sshd-session[2799]: Received disconnect from 192.168.56.1 port 51391:11: disconnected by user
+2026-11-22T19:02:22.629956+00:00 ubuntu03 sshd-session[2799]: Disconnected from user mpho 192.168.56.1 port 51391
+2026-11-22T19:02:22.636982+00:00 ubuntu03 sshd-session[2738]: pam_unix(sshd:session): session closed for user mpho
+2026-11-22T19:57:53.382846+00:00 ubuntu03 sshd-session[1674]: Accepted password for mpho from 192.168.56.1 port 56986 ssh2
+2026-11-22T19:57:53.387288+00:00 ubuntu03 sshd-session[1674]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-22T20:25:59.462607+00:00 ubuntu03 sshd-session[1810]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.1  user=mpho
+2026-11-22T20:26:01.809519+00:00 ubuntu03 sshd-session[1810]: Failed password for mpho from 192.168.56.1 port 60557 ssh2
+2026-11-22T20:26:21.959097+00:00 ubuntu03 sshd-session[1810]: Failed password for mpho from 192.168.56.1 port 60557 ssh2
+2026-11-22T20:26:36.539143+00:00 ubuntu03 sshd-session[1810]: Accepted password for mpho from 192.168.56.1 port 60557 ssh2
+2026-11-22T20:26:36.542741+00:00 ubuntu03 sshd-session[1810]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-22T20:26:38.419958+00:00 ubuntu03 sshd-session[1873]: Received disconnect from 192.168.56.1 port 60557:11: disconnected by user
+2026-11-22T20:26:38.437593+00:00 ubuntu03 sshd-session[1873]: Disconnected from user mpho 192.168.56.1 port 60557
+2026-11-22T20:26:38.438402+00:00 ubuntu03 sshd-session[1810]: pam_unix(sshd:session): session closed for user mpho
+2026-11-23T08:41:20.379123+00:00 ubuntu03 sshd-session[1685]: Accepted password for mpho from 192.168.56.1 port 60256 ssh2
+2026-11-23T08:41:20.391234+00:00 ubuntu03 sshd-session[1685]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-23T09:22:58.183163+00:00 ubuntu03 sshd-session[3361]: Accepted password for mpho from 192.168.56.1 port 57954 ssh2
+2026-11-23T09:22:58.190460+00:00 ubuntu03 sshd-session[3361]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-23T09:23:02.884550+00:00 ubuntu03 sshd-session[3420]: Received disconnect from 192.168.56.1 port 57954:11: disconnected by user
+2026-11-23T09:23:02.885299+00:00 ubuntu03 sshd-session[3420]: Disconnected from user mpho 192.168.56.1 port 57954
+2026-11-23T09:23:02.888599+00:00 ubuntu03 sshd-session[3361]: pam_unix(sshd:session): session closed for user mpho
+2026-11-23T09:28:20.848470+00:00 ubuntu03 sshd-session[3516]: Accepted password for mpho from 192.168.56.1 port 52971 ssh2
+2026-11-23T09:28:20.869330+00:00 ubuntu03 sshd-session[3516]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-23T09:28:25.315749+00:00 ubuntu03 sshd-session[3575]: Received disconnect from 192.168.56.1 port 52971:11: disconnected by user
+2026-11-23T09:28:25.336285+00:00 ubuntu03 sshd-session[3575]: Disconnected from user mpho 192.168.56.1 port 52971
+2026-11-23T09:28:25.337969+00:00 ubuntu03 sshd-session[3516]: pam_unix(sshd:session): session closed for user mpho
+2026-11-23T09:32:04.917465+00:00 ubuntu03 sshd-session[3700]: Accepted password for mpho from 192.168.56.1 port 60548 ssh2
+2026-11-23T09:32:04.925722+00:00 ubuntu03 sshd-session[3700]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-23T09:32:07.118484+00:00 ubuntu03 sshd-session[3799]: Received disconnect from 192.168.56.1 port 60548:11: disconnected by user
+2026-11-23T09:32:07.129745+00:00 ubuntu03 sshd-session[3799]: Disconnected from user mpho 192.168.56.1 port 60548
+2026-11-23T09:32:07.137515+00:00 ubuntu03 sshd-session[3700]: pam_unix(sshd:session): session closed for user mpho
+2026-11-23T12:49:31.401016+00:00 ubuntu03 sshd-session[5061]: Accepted password for mpho from 192.168.56.1 port 52688 ssh2
+2026-11-23T12:49:31.401680+00:00 ubuntu03 sshd-session[5061]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-23T12:49:34.507151+00:00 ubuntu03 sshd-session[5162]: Received disconnect from 192.168.56.1 port 52688:11: disconnected by user
+2026-11-23T12:49:34.524427+00:00 ubuntu03 sshd-session[5162]: Disconnected from user mpho 192.168.56.1 port 52688
+2026-11-23T12:49:34.531358+00:00 ubuntu03 sshd-session[5061]: pam_unix(sshd:session): session closed for user mpho
+2026-11-23T14:52:12.610213+00:00 ubuntu03 sshd-session[12628]: Received disconnect from 192.168.56.102 port 43910:11: Bye Bye [preauth]
+2026-11-23T14:52:12.620458+00:00 ubuntu03 sshd-session[12628]: Disconnected from authenticating user mpho 192.168.56.102 port 43910 [preauth]
+2026-11-23T14:52:13.388128+00:00 ubuntu03 sshd-session[12630]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T14:52:13.469691+00:00 ubuntu03 sshd-session[12633]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T14:52:13.628104+00:00 ubuntu03 sshd-session[12631]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T14:52:13.668989+00:00 ubuntu03 sshd-session[12634]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T14:52:15.182119+00:00 ubuntu03 sshd-session[12630]: Failed password for mpho from 192.168.56.102 port 43924 ssh2
+2026-11-23T14:52:15.410564+00:00 ubuntu03 sshd-session[12633]: Failed password for mpho from 192.168.56.102 port 43936 ssh2
+2026-11-23T14:52:15.604637+00:00 ubuntu03 sshd-session[12634]: Failed password for mpho from 192.168.56.102 port 43950 ssh2
+2026-11-23T14:52:15.607747+00:00 ubuntu03 sshd-session[12631]: Failed password for mpho from 192.168.56.102 port 43934 ssh2
+2026-11-23T14:52:18.663367+00:00 ubuntu03 sshd-session[12630]: Failed password for mpho from 192.168.56.102 port 43924 ssh2
+2026-11-23T14:52:19.081800+00:00 ubuntu03 sshd-session[12633]: Failed password for mpho from 192.168.56.102 port 43936 ssh2
+2026-11-23T14:52:19.322603+00:00 ubuntu03 sshd-session[12631]: Failed password for mpho from 192.168.56.102 port 43934 ssh2
+2026-11-23T14:52:19.585311+00:00 ubuntu03 sshd-session[12634]: Failed password for mpho from 192.168.56.102 port 43950 ssh2
+2026-11-23T14:52:20.484321+00:00 ubuntu03 sshd-session[12630]: Failed password for mpho from 192.168.56.102 port 43924 ssh2
+2026-11-23T14:52:20.586824+00:00 ubuntu03 sshd-session[12630]: error: maximum authentication attempts exceeded for mpho from 192.168.56.102 port 43924 ssh2 [preauth]
+2026-11-23T14:52:20.588978+00:00 ubuntu03 sshd-session[12630]: Disconnecting authenticating user mpho 192.168.56.102 port 43924: Too many authentication failures [preauth]
+2026-11-23T14:52:20.590586+00:00 ubuntu03 sshd-session[12630]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.102  user=mpho
+2026-11-23T15:17:55.326647+00:00 ubuntu03 sshd-session[12832]: Accepted password for mpho from 192.168.56.102 port 49794 ssh2
+2026-11-23T15:17:55.337468+00:00 ubuntu03 sshd-session[12832]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-23T15:17:59.783577+00:00 ubuntu03 sshd-session[12934]: Received disconnect from 192.168.56.102 port 49794:11: disconnected by user
+2026-11-23T15:17:59.814823+00:00 ubuntu03 sshd-session[12934]: Disconnected from user mpho 192.168.56.102 port 49794
+2026-11-23T15:17:59.824657+00:00 ubuntu03 sshd-session[12832]: pam_unix(sshd:session): session closed for user mpho
+2026-11-23T15:25:45.072540+00:00 ubuntu03 sshd-session[12949]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.1  user=mpho
+2026-11-23T15:25:47.642666+00:00 ubuntu03 sshd-session[12949]: Failed password for mpho from 192.168.56.1 port 51775 ssh2
+2026-11-23T15:25:54.848624+00:00 ubuntu03 sshd-session[12949]: Failed password for mpho from 192.168.56.1 port 51775 ssh2
+2026-11-23T15:26:00.842526+00:00 ubuntu03 sshd-session[12949]: Accepted password for mpho from 192.168.56.1 port 51775 ssh2
+2026-11-23T15:26:00.870396+00:00 ubuntu03 sshd-session[12949]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-23T15:26:04.807303+00:00 ubuntu03 sshd-session[13010]: Received disconnect from 192.168.56.1 port 51775:11: disconnected by user
+2026-11-23T15:26:04.832350+00:00 ubuntu03 sshd-session[13010]: Disconnected from user mpho 192.168.56.1 port 51775
+2026-11-23T15:26:04.857252+00:00 ubuntu03 sshd-session[12949]: pam_unix(sshd:session): session closed for user mpho
+2026-11-24T13:31:18.563739+00:00 ubuntu03 sshd-session[2742]: Accepted password for mpho from 192.168.56.1 port 56710 ssh2
+2026-11-24T13:31:18.571820+00:00 ubuntu03 sshd-session[2742]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-24T14:01:48.247878+00:00 ubuntu03 sshd-session[2742]: error: mm_reap: child terminated by signal 15
+2026-11-24T14:01:48.280797+00:00 ubuntu03 sshd-session[2742]: pam_unix(sshd:session): session closed for user mpho
+2026-11-24T15:00:17.260697+00:00 ubuntu03 sshd-session[1868]: Accepted password for mpho from 192.168.56.1 port 49771 ssh2
+2026-11-24T15:00:17.270704+00:00 ubuntu03 sshd-session[1868]: pam_unix(sshd:session): session opened for user mpho(uid=1000) by mpho(uid=0)
+2026-11-24T19:58:14.911548+00:00 ubuntu03 sshd-session[1919]: Received disconnect from 192.168.56.1 port 49771:11: disconnected by user
+2026-11-24T19:58:15.010719+00:00 ubuntu03 sshd-session[1919]: Disconnected from user mpho 192.168.56.1 port 49771
+2026-11-24T19:58:15.030826+00:00 ubuntu03 sshd-session[1868]: pam_unix(sshd:session): session closed for user mpho
+2026-11-24T19:58:15.113630+00:00 ubuntu03 sshd-session[1868]: syslogin_perform_logout: logout() returned an error

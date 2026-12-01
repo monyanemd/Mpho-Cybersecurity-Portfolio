@@ -1,0 +1,24 @@
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+frame                                    frames:757 bytes:105717
+  eth                                    frames:757 bytes:105717
+    ip                                   frames:692 bytes:100755
+      tcp                                frames:599 bytes:87112
+        ssh                              frames:466 bytes:43732
+        syslog                           frames:60 bytes:38646
+      udp                                frames:93 bytes:13643
+        ssdp                             frames:32 bytes:6784
+        dhcp                             frames:6 bytes:2739
+        mdns                             frames:30 bytes:2100
+        nbns                             frames:15 bytes:1380
+        llmnr                            frames:10 bytes:640
+    arp                                  frames:22 bytes:1212
+    ipv6                                 frames:43 bytes:3750
+      icmpv6                             frames:3 bytes:210
+      udp                                frames:40 bytes:3540
+        mdns                             frames:30 bytes:2700
+        llmnr                            frames:10 bytes:840
+===================================================================

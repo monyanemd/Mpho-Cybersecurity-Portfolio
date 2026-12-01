@@ -1,0 +1,82 @@
+LAB 7 - TASK 6: LONG-TERM CONTAINMENT
+EV-08: /srv/clientdata Permission Tightening (Before / After)
+================================================================
+
+Purpose:
+Record the permission/ACL state of the compromised sensitive folder
+before and after tightening, as required by the guide.
+
+Commands run (Ubuntu Server, mpho@ubuntu03):
+----------------------------------------------------------------------
+BEFORE:
+date -u
+sudo ls -la /srv/clientdata
+getfacl /srv/clientdata
+date -u
+
+AFTER:
+date -u
+sudo chmod 2770 /srv/clientdata
+sudo ls -la /srv/clientdata
+getfacl /srv/clientdata
+date -u
+----------------------------------------------------------------------
+
+BEFORE (08:28:50 PM UTC):
+----------------------------------------------------------------------
+drwxrwx---+ 2 Lehakoe managers 4096 Nov 26 19:18 .
+# owner: Lehakoe
+# group: managers
+user::rwx
+user:Botlhokoa:r-x
+user:Bokamoso:rwx
+group::rwx
+mask::rwx
+other::---
+----------------------------------------------------------------------
+
+AFTER (08:31:03 PM UTC):
+----------------------------------------------------------------------
+drwxrws---+ 2 Lehakoe managers 4096 Nov 26 19:18 .
+# owner: Lehakoe
+# group: managers
+# flags: -s-
+user::rwx
+user:Botlhokoa:r-x
+user:Bokamoso:rwx
+group::rwx
+mask::rwx
+other::---
+----------------------------------------------------------------------
+
+Analyst findings:
+- Base permission mode was already reasonably tight pre-incident:
+  770 (owner + group full access, zero access for "other"). This was
+  not the weakness that was exploited.
+- The actual weakness was that the "managers" group - which controls
+  this folder - had the compromised svc-sync account added to it by
+  the attacker. That access path has already been closed in Task 5
+  (svc-sync stripped back to its own group only). getfacl here
+  confirms "managers" group membership is effectively just Lehakoe
+  now (cross-checked against Task 6 EV-01).
+- Individual ACL entries for Botlhokoa (read-only) and Bokamoso (full
+  access) were reviewed and left unchanged - no evidence in the
+  incident indicates either of these legitimate users' access was
+  involved in the compromise, so no justification exists to reduce
+  their access without a documented business reason.
+- Added the setgid bit (mode 2770, shown as "s" in the group execute
+  position and "flags: -s-" in getfacl) so that any new file created
+  in this directory automatically inherits the "managers" group
+  ownership, rather than the creator's own primary group. This
+  directly addresses a real gap exposed by the incident: the EICAR
+  file dropped by the attacker was owned "svc-sync:svc-sync" rather
+  than being correctly tracked under "managers" - a setgid directory
+  enforces consistent group ownership for anything created here going
+  forward, improving auditability.
+- No change was needed to the "other::---" permission - it was
+  already correctly set to deny all access to unrelated accounts.
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps. Before-state corroborated by
+  screenshot (Lab7_Task6_EV07).

@@ -1,0 +1,15 @@
+EXCERPT of lab8_task3_clamav_rescan.log (2063221 bytes, SHA-256 8dd6d01a3f867ed289985a273ab844ba60c5226478fdc9f259607f0b6fd9ccaa).
+Contains the scan summary at the end of the log. The full log is not published because of its size.
+
+----------- SCAN SUMMARY -----------
+Known viruses: 3628222
+Engine version: 1.5.4
+Scanned directories: 30486
+Scanned files: 115867
+Infected files: 0
+Total errors: 24404
+Data scanned: 9.16 GiB
+Data read: 10.51 GiB (ratio 0.87:1)
+Time: 2684.834 sec (44 m 44 s)
+Start Date: 2026:11:29 14:06:57
+End Date:   2026:11:29 14:51:41

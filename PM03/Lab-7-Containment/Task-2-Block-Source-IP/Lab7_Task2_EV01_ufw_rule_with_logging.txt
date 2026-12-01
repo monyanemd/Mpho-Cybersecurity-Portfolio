@@ -1,0 +1,25 @@
+Khula (Pty) Ltd — Lab 7, Task 2 (Block Source IP)
+Evidence: final UFW rule configuration on Ubuntu-PM03
+
+Command run (as mpho, via sudo):
+sudo ufw delete 1
+sudo ufw insert 1 deny log from 192.168.56.102 to any
+sudo ufw status numbered
+
+Output (captured 2026-11-26, ~18:47 UTC):
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] Anywhere                   DENY IN     192.168.56.102             (log)
+[ 2] 22/tcp                     ALLOW IN    192.168.56.0/24            # SSH from lab network
+[ 3] 80/tcp                     ALLOW IN    192.168.56.0/24            # HTTP from lab network
+
+Analyst note: an earlier version of this rule (added without "insert 1" and without "log")
+was added first and found to be ineffective — it landed at position 3, after the broader
+subnet ALLOW rules, so traffic from 192.168.56.102 on ports 22/80 would have matched the
+ALLOW rule first and never reached the DENY rule. It was also not logging matches, since
+explicit UFW rules only log when the "log" keyword is set. Both issues were corrected
+before this final state: the rule was moved to position 1 (evaluated first) and given the
+"log" keyword (so matches are recorded). This corrected version is the one tested and
+confirmed effective in EV-02.

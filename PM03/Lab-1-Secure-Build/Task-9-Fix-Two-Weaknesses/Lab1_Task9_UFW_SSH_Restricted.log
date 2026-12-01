@@ -1,0 +1,21 @@
+Host: ubuntu03  Date: 2026-11-23 09:30:41 UTC
+=== BEFORE ===
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+=== ACTION 1: allow SSH from lab network only ===
+Rule added
+=== ACTION 2: remove SSH-from-anywhere rules ===
+Rule deleted
+Rule deleted (v6)
+=== AFTER ===
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.168.56.0/24            # SSH from lab network
+

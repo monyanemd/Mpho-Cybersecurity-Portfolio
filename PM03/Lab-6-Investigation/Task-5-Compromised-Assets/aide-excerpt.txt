@@ -1,0 +1,58 @@
+EXCERPT of aide.log (8816865 bytes, SHA-256 62cc0e16ab347d841c75e579a112921a4e8ed04914130c0f7c05d8b112b7fdbb).
+Contains the header and summary, then every later line mentioning clientdata, svc-sync or guestuser. The full log is not published because of its size.
+
+aide run on ubuntu03 started at 2026-11-26 10:42:02.
+AIDE returned with exit code 7. Added, removed and changed entries detected!
+
+AIDE produced no errors.
+AIDE output (107835 lines):
+Start timestamp: 2026-11-26 10:42:02 +0000 (AIDE 0.19.2)
+AIDE found differences between database and filesystem!!
+New AIDE database written to /var/lib/aide/aide.db.new
+Ignored e2fs attributes: EINV
+
+Summary:
+  Total number of entries:	167123
+  Added entries:		42248
+  Removed entries:		40939
+  Changed entries:		3232
+
+---------------------------------------------------
+
+--- lines mentioning clientdata, svc-sync or guestuser ---
+f++++++++++++++++++: /etc/cron.d/clientdata-backup
+d++++++++++++++++++: /home/guestuser
+f++++++++++++++++++: /home/guestuser/.bash_history
+f++++++++++++++++++: /home/guestuser/.bash_logout
+f++++++++++++++++++: /home/guestuser/.bashrc
+d++++++++++++++++++: /home/guestuser/.cache
+f++++++++++++++++++: /home/guestuser/.cache/motd.legal-displayed
+f++++++++++++++++++: /home/guestuser/.profile
+f++++++++++++++++++: /home/mpho/clientdata-source-hashes-20261124T135026Z.txt
+d++++++++++++++++++: /home/svc-sync
+f++++++++++++++++++: /home/svc-sync/.bash_history
+f++++++++++++++++++: /home/svc-sync/.bash_logout
+f++++++++++++++++++: /home/svc-sync/.bashrc
+d++++++++++++++++++: /home/svc-sync/.cache
+f++++++++++++++++++: /home/svc-sync/.cache/motd.legal-displayed
+f++++++++++++++++++: /home/svc-sync/.profile
+f++++++++++++++++++: /root/clientdata-source-hashes-20261124T135134Z.txt
+f++++++++++++++++++: /srv/clientdata/invoice_update.txt
+f++++++++++++++++++: /srv/clientdata.encrypted/CVlSR_RaUTgdXmBydVKcFSD53SfqMm3IhGLlgmzFgT4
+f++++++++++++++++++: /srv/clientdata.encrypted/N03AGZCESvb4dzhytUcQXQ
+f++++++++++++++++++: /srv/clientdata.encrypted/eJ_1Ddk5pB1lydpXaXJX7ZYqN6g09hw8_olov5o3UgU
+f++++++++++++++++++: /tmp/.svc-sync-heartbeat
+f++++++++++++++++++: /usr/local/bin/backup-clientdata.sh
+d++++++++++++++++++: /var/backups/clientdata
+f++++++++++++++++++: /var/backups/clientdata/bokamoso-test.txt
+f++++++++++++++++++: /var/backups/clientdata/client1.txt
+f++++++++++++++++++: /var/backups/clientdata/lehakoe-test.txt
+f++++++++++++++++++: /var/log/clientdata-backup.log
+f++++++++++++++++++: /var/spool/cron/crontabs/svc-sync
+f------------------: /srv/clientdata/bokamoso-test.txt
+f------------------: /srv/clientdata/client1.txt
+f------------------: /srv/clientdata/lehakoe-test.txt
+d =.... mc.. .. .  : /srv/clientdata
+d =.pug mc.. A. .  : /srv/clientdata.encrypted
+Directory: /srv/clientdata
+Directory: /srv/clientdata.encrypted

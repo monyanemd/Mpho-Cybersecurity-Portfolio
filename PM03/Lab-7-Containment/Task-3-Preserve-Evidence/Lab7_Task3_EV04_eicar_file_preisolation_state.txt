@@ -1,0 +1,91 @@
+LAB 7 - TASK 3: PRESERVE EVIDENCE
+EV-04: EICAR Test File - Pre-Quarantine State
+================================================================
+
+Purpose:
+This file preserves the exact "before" state of the EICAR test file
+discovered on Ubuntu Server, captured prior to Task 4 (ClamAV scan with
+move-to-quarantine). This establishes a known baseline so the Task 4
+quarantine result can be verified against the same file (matching hash,
+size, and original location).
+
+Discovery method:
+Two earlier search attempts failed to locate the file:
+  1. Filename search (`find / -iname "*eicar*"`) - no results. The file
+     was not named literally "eicar", so a filename search missed it.
+  2. Content grep of the already-exported aide.log for the string
+     "eicar" - no results. AIDE logs filename/attribute changes, not
+     file content, so this was not expected to help either, but was
+     checked to rule it out.
+
+A content-based search for the actual EICAR signature string
+(`X5O!P%@AP...`) across likely drop locations (/tmp, /home, /root,
+/var/www, /srv, /opt) succeeded:
+
+    /srv/clientdata/invoice_update.txt
+
+The file was disguised as a legitimate business document (an invoice
+update) inside the same /srv/clientdata share already identified in
+Lab 6 as the compromised asset. This is consistent with MITRE ATT&CK
+technique T1036 (Masquerading) - naming a malicious/test payload to
+resemble a legitimate file so it blends in with normal business data.
+
+Commands run (Ubuntu Server, mpho@ubuntu03):
+----------------------------------------------------------------------
+date -u
+sudo ls -la /srv/clientdata/invoice_update.txt
+sudo stat /srv/clientdata/invoice_update.txt
+sudo sha256sum /srv/clientdata/invoice_update.txt
+sudo cat /srv/clientdata/invoice_update.txt
+date -u
+----------------------------------------------------------------------
+
+Captured output:
+----------------------------------------------------------------------
+Thu Nov 26 07:10:52 PM UTC 2026
+
+-rw-rw-r-- 1 svc-sync svc-sync 68 Nov 26 10:46 /srv/clientdata/invoice_update.txt
+
+  File: /srv/clientdata/invoice_update.txt
+  Size: 68              Blocks: 8          IO Block: 4096   regular file
+Device: 252,0   Inode: 1310730     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1006/svc-sync)   Gid: ( 1008/svc-sync)
+Access: 2026-11-26 10:46:54.439985427 +0000
+Modify: 2026-11-26 10:46:27.495786454 +0000
+Change: 2026-11-26 10:46:27.495786454 +0000
+ Birth: 2026-11-26 10:46:27.495786454 +0000
+
+SHA-256 (pre-quarantine): 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
+
+File content:
+X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*
+
+Thu Nov 26 07:10:52 PM UTC 2026
+----------------------------------------------------------------------
+
+Analyst findings:
+- File owner/group: svc-sync (1006/1008) - the same service account
+  already linked to the rogue cron persistence job (Lab7_Task3_EV02).
+- File created 2026-11-26 10:46:27 UTC, same day as the active
+  incident - not a pre-existing baseline file.
+- Content is the exact, unmodified EICAR standard test string (68
+  bytes), confirming this is a deliberate antivirus-detection test
+  payload, not a corrupted or unrelated file.
+- Location (/srv/clientdata/) matches the already-compromised client
+  data share identified during Lab 6 investigation.
+- This SHA-256 hash is the authoritative "before" value. Task 4's
+  ClamAV quarantine result must be checked against this same file
+  (by hash, where possible, or by original path/size) to confirm the
+  correct file was actioned.
+
+MITRE ATT&CK mapping:
+- T1036 (Masquerading) - malicious/test file disguised as a routine
+  business document (invoice_update.txt) within a legitimate-looking
+  directory.
+- Related to previously tagged techniques on this same account:
+  T1078 (Valid Accounts - svc-sync), T1053.003 (Scheduled Task/Job:
+  Cron - svc-sync heartbeat job).
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps.

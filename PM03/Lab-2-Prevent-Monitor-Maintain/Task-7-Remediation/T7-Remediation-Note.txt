@@ -1,0 +1,78 @@
+PM-03 LAB 2 - TASK 7: REMEDIATION AND RE-SCAN NOTE
+Analyst: Mpho Denny Monyane
+Target:  ubuntu03 (192.168.56.107), Ubuntu Server 26.04
+Scanner: Kali Analyst (192.168.56.10), Nmap 7.991
+Scan command (before and after):
+  nmap -n -sV --script vuln,vulners -oA <name> 192.168.56.107
+Note on times: Kali clock = EST (UTC-5); Ubuntu clock = UTC.
+
+1. FINDINGS SELECTED FOR REMEDIATION
+--------------------------------------------------------------------
+The Task 6 scan (18 Nov 2026, 04:33 EST / 09:33 UTC) found one exposed
+service, 22/tcp OpenSSH 10.2p1 Ubuntu 2ubuntu3.8, with CVEs up to CVSS 9.4
+(top five: CVE-2026-60002 9.4; CVE-2026-35414, CVE-2026-35386,
+CVE-2026-35385, CVE-2026-123158 8.1). A host review identified two
+remediable weaknesses that reduce the risk on that service:
+
+  Finding 1 - Missing updates: 8 packages had pending updates
+    (distro-info, fwupd, libfwupd3, needrestart, python3-distro-info,
+     python3-software-properties, snapd, software-properties-common).
+  Finding 2 - Weak SSH settings: X11Forwarding yes, MaxAuthTries 6.
+
+2. ACTIONS TAKEN
+--------------------------------------------------------------------
+  Finding 1: sudo apt upgrade -y
+    Upgraded needrestart, software-properties-common,
+    python3-software-properties. The remaining 5 packages were held back by
+    Ubuntu's phased-update rollout ("Not upgrading yet due to phasing");
+    they will be applied automatically by unattended-upgrades.
+  Finding 2: created /etc/ssh/sshd_config.d/01-hardening.conf
+      X11Forwarding no
+      MaxAuthTries 3
+    SSH service restarted and confirmed active.
+
+3. BEFORE / AFTER RESULTS
+--------------------------------------------------------------------
+  Item                     Before                 After (18 Nov 10:52 UTC)
+  Pending updates          8                      5 (phased, held by Ubuntu)
+  X11Forwarding            yes                    no
+  MaxAuthTries             6                      3
+  SSH service              active                 active
+  Nmap open ports          22/tcp                 22/tcp
+  Nmap vulners list        27 CVEs + 32 exploit   unchanged
+                           refs, max CVSS 9.4
+
+Evidence: T7-Ubuntu-Before-State.png, T7-Ubuntu-Apt-Upgrade.png,
+T7-Ubuntu-Ssh-Hardening-File.png, T7-Ubuntu-After-State.png,
+T7-Ubuntu-After.nmap/.xml/.gnmap, T7-Before-After-Diff.txt,
+T7-Kali-Before-After-Diff.png
+
+4. WHY THE RE-SCAN DID NOT CHANGE
+--------------------------------------------------------------------
+The diff of the before and after reports shows only the scan times and
+latency changed. This is expected:
+
+ - The vulners script matches CVEs against the service VERSION BANNER
+   (OpenSSH 10.2p1). Neither remediation changed the OpenSSH package, so
+   the banner, and therefore the CVE list, stayed the same.
+ - The two fixes are configuration and patch-level changes inside the
+   host. They are not visible to an unauthenticated network scan, so
+   they were verified on the host itself (sshd -T and apt list
+   --upgradable), as shown in the after-state evidence.
+ - Ubuntu back-ports security fixes into its packages without changing
+   the upstream version number, so a banner-based CVE list can include
+   vulnerabilities that are already patched (false positives). Each CVE
+   should be checked against the Ubuntu Security Notices / CVE tracker
+   for openssh before it is treated as open.
+
+5. RESIDUAL RISK AND NEXT STEPS
+--------------------------------------------------------------------
+ - SSH remains reachable from the whole lab network with password
+   log-on enabled. This is deliberately left in place for the Lab 3
+   brute-force test and the Lab 6 incident scenario. It is fixed in
+   Lab 8 (UFW source restriction and AllowUsers) and Lab 10 (key-based
+   authentication).
+ - Verify the OpenSSH CVEs against the Ubuntu CVE tracker and record
+   which are false positives.
+ - Confirm that the 5 phased updates install automatically, and record
+   it in the next weekly status report.

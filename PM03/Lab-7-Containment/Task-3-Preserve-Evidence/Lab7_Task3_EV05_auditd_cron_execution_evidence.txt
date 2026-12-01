@@ -1,0 +1,95 @@
+LAB 7 - TASK 3: PRESERVE EVIDENCE
+EV-05: auditd Record - Cron Persistence Execution Evidence
+================================================================
+
+Purpose:
+Capture auditd's own record of the svc-sync cron persistence job
+actually executing, and check for any account-creation audit trail
+for the svc-sync account, before any containment action (Task 4-7)
+changes system state further.
+
+Commands run (Ubuntu Server, mpho@ubuntu03):
+----------------------------------------------------------------------
+date -u
+sudo auditctl -l
+sudo ausearch -ui 1006 -ts today 2>&1 | tail -60
+date -u
+----------------------------------------------------------------------
+
+Active audit rules (from auditctl -l):
+----------------------------------------------------------------------
+-a always,exit -F arch=b64 -S execve -F key=command_exec
+-w /etc/passwd -p wa -k user_changes
+-w /etc/shadow -p wa -k user_changes
+----------------------------------------------------------------------
+
+Key findings from ausearch (UID 1006 = svc-sync, today):
+
+1. CONFIRMED: cron job is actively executing, not dormant.
+   Four separate executions of the heartbeat command were logged,
+   each exactly 15 minutes apart, matching the crontab schedule
+   (*/15 * * * * /usr/bin/touch /tmp/.svc-sync-heartbeat):
+     - 18:15:28 UTC
+     - 18:30:01 UTC
+     - 18:45:01 UTC
+     - 19:00:03 UTC
+   Each entry shows: auid=1006 uid=1006 gid=1008 comm="touch"
+   exe="/usr/lib/cargo/bin/coreutils/touch" key="command_exec",
+   invoked via "/bin/sh -c /usr/bin/touch /tmp/.svc-sync-heartbeat".
+   cwd for every execution: /home/svc-sync.
+
+2. NO account-creation event found for svc-sync today.
+   The system has an audit watch rule on /etc/passwd and /etc/shadow
+   (key=user_changes), but the ausearch results for UID 1006 today
+   returned only command_exec (cron execution) events - no
+   user_changes entries. This indicates the svc-sync account was NOT
+   created or modified today; it is a pre-existing account that was
+   compromised/misused, not a freshly created rogue account.
+
+Raw ausearch output (representative excerpt, cron execution events):
+----------------------------------------------------------------------
+time->Thu Nov 26 18:15:28 2026
+type=EXECVE: a0="/bin/sh" a1="-c" a2="/usr/bin/touch /tmp/.svc-sync-heartbeat"
+type=SYSCALL: auid=1006 uid=1006 gid=1008 comm="sh" exe="/usr/bin/dash" key="command_exec"
+----
+time->Thu Nov 26 18:15:28 2026
+type=EXECVE: a0="/usr/bin/touch" a1="/tmp/.svc-sync-heartbeat"
+type=SYSCALL: auid=1006 uid=1006 gid=1008 comm="touch" key="command_exec"
+----
+[pattern repeats identically at 18:30:01, 18:45:01, 19:00:03]
+----------------------------------------------------------------------
+(Full raw ausearch output preserved in session chat log; representative
+excerpt retained here per evidence standard. Timestamps and UID/command
+fields independently cross-checked against the crontab entry recorded
+in Lab7_Task3_EV02.)
+
+Analyst findings:
+- This is runtime (execution) proof of the persistence mechanism,
+  complementing the static crontab listing already captured in EV-02.
+  Together, EV-02 (the scheduled job definition) and EV-05 (its actual
+  execution history) form a complete persistence evidence chain.
+- The absence of a user-creation audit trail for svc-sync is itself
+  significant: it supports classifying this as a LEGITIMATE, PRE-
+  EXISTING service account that was compromised (T1078 - Valid
+  Accounts), rather than a new account the attacker created
+  (which would fall under a different technique, e.g. T1136 -
+  Create Account). This distinction affects Task 5 handling: the
+  account should be treated as "compromised, needs credential
+  reset/lockout" rather than "rogue, needs deletion."
+- No conclusion is drawn here about exactly when/how svc-sync was
+  originally provisioned (outside today's audit window) - that would
+  require a longer-range audit search, which is not required for
+  Task 3's evidence-preservation purpose and is noted as a possible
+  follow-up only if the final report requires it.
+
+MITRE ATT&CK mapping:
+- T1053.003 (Scheduled Task/Job: Cron) - confirmed via live execution
+  evidence, not just static crontab listing.
+- T1078 (Valid Accounts) - reinforced by the absence of an account-
+  creation audit trail; svc-sync is being treated as a legitimate
+  account that was compromised and abused, not a newly created one.
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps. auditd log entries quoted from the
+  live `ausearch` output captured in this session.

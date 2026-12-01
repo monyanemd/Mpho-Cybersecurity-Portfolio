@@ -1,0 +1,12 @@
+1c1
+< # Nmap 7.991 scan initiated Wed Nov 18 04:33:33 2026 as: /usr/lib/nmap/nmap -n -sV --script vuln,vulners -oA /home/kali/T6-Ubuntu-Before 192.168.56.107
+---
+> # Nmap 7.991 scan initiated Wed Nov 18 05:54:06 2026 as: /usr/lib/nmap/nmap -n -sV --script vuln,vulners -oA /home/kali/T7-Ubuntu-After 192.168.56.107
+3c3
+< Host is up (0.0027s latency).
+---
+> Host is up (0.0030s latency).
+73c73
+< # Nmap done at Wed Nov 18 04:33:56 2026 -- 1 IP address (1 host up) scanned in 23.06 seconds
+---
+> # Nmap done at Wed Nov 18 05:54:24 2026 -- 1 IP address (1 host up) scanned in 17.34 seconds

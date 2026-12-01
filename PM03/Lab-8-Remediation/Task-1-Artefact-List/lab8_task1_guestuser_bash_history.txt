@@ -1,0 +1,19 @@
+whoami
+hostname
+date -u
+sudo -l
+echo "--- users ---"; cat /etc/passwd | grep -E "/bin/(bash|sh)$"
+echo "--- groups ---"; id
+echo "--- SUID binaries ---"; find / -perm -4000 -type f 2>/dev/null
+echo "--- world-writable files (excl /tmp,/var/tmp) ---"; find / -xdev -type f -perm -002 2>/dev/null | grep -Ev '^/(tmp|var/tmp
+)'
+echo "--- world-writable files (excl /tmp,/var/tmp) ---"; find / -xdev -type f -perm -002 2>/dev/null | grep -Ev '^/(tmp|var/tmp)'
+echo "--- cron ---"; crontab -l 2>&1; cat /etc/crontab 2>/dev/null; ls -la /etc/cron.d/ 2>/dev/null
+echo "--- sensitive folder perms ---"; ls -la /srv/clientdata 2>&1
+echo "--- sudo again ---"; sudo -n -l 2>&1
+echo "--- backdoor.txt ---"; cat /opt/sensitive_data/backdoor.txt
+echo "--- passwords.txt ---"; cat /opt/sensitive_data/passwords.txt
+echo "--- folder listing ---"; ls -la /opt/sensitive_data/
+echo "--- cron.d entry ---"; cat /etc/cron.d/clientdata-backup
+echo "--- script perms ---"; ls -la /usr/local/bin/backup-clientdata.sh
+exit

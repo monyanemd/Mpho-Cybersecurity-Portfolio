@@ -1,0 +1,20 @@
+=== Lab 8 Task 6 - Patch Check - Ubuntu Server ===
+Captured: Sun Nov 29 07:01:58 PM UTC 2026
+
+--- OS version ---
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+
+--- Kernel ---
+7.0.0-44-generic
+
+--- Packages upgraded this session (20 total) ---
+apache2-bin, apache2-data, apache2-utils, apache2, binutils-common, binutils-x86-64-linux-gnu,
+binutils, distro-info, fwupd, libbinutils, libctf-nobfd0, libctf0, libfwupd3, libgprofng0,
+libsframe3, libsqlite3-0, python3-distro-info, python3-jwt, snapd, ubuntu-drivers-common
+
+--- Post-upgrade check: upgradable packages remaining ---
+Listing...
+(empty output above = fully patched)

@@ -1,0 +1,19 @@
+11/23/2026-16:50:47.975699  [**] [1:1000002:2] LAB ICMP echo from Kali Attacker [**] [Classification: Attempted Information Leak] [Priority: 2] {ICMP} 192.168.56.102:8 -> 192.168.56.107:0
+11/23/2026-16:50:48.982691  [**] [1:1000002:2] LAB ICMP echo from Kali Attacker [**] [Classification: Attempted Information Leak] [Priority: 2] {ICMP} 192.168.56.102:8 -> 192.168.56.107:0
+11/23/2026-16:52:10.745994  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:43910 -> 192.168.56.107:22
+11/23/2026-16:52:30.771735  [**] [1:1000003:2] LAB SYN flood/scan 15+ SYNs from Kali Attacker [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.56.102:42206 -> 192.168.56.107:22
+11/23/2026-16:55:57.545344  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:35122 -> 192.168.56.107:22
+11/23/2026-16:57:30.596738  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:54234 -> 192.168.56.107:22
+11/23/2026-17:17:45.272932  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:49794 -> 192.168.56.107:22
+11/23/2026-19:43:17.716885  [**] [1:2260003:1] SURICATA Applayer Protocol detection skipped [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 192.168.56.10:514 -> 192.168.56.107:43214
+11/23/2026-22:22:21.464179  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:57174 -> 192.168.56.107:80
+11/23/2026-22:22:21.637369  [**] [1:3400020:2] POSSBL SCAN SHELL M-SPLOIT TCP [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.56.107:33496 -> 192.168.56.102:4444
+11/23/2026-22:27:20.644408  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:50268 -> 192.168.56.107:80
+11/23/2026-22:27:21.011503  [**] [1:3400020:2] POSSBL SCAN SHELL M-SPLOIT TCP [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.56.107:54316 -> 192.168.56.102:4444
+11/23/2026-22:44:50.826542  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:4444 -> 192.168.56.107:54316
+11/23/2026-22:44:50.835554  [**] [1:3400020:2] POSSBL SCAN SHELL M-SPLOIT TCP [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.56.107:54316 -> 192.168.56.102:4444
+11/23/2026-22:47:28.677576  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:4444 -> 192.168.56.107:54316
+11/23/2026-22:47:28.679483  [**] [1:3400020:2] POSSBL SCAN SHELL M-SPLOIT TCP [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.56.107:54316 -> 192.168.56.102:4444
+11/23/2026-23:01:01.364047  [**] [1:1000004:2] LAB any TCP from Kali Attacker [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.56.102:4444 -> 192.168.56.107:54316
+11/23/2026-23:01:01.371162  [**] [1:3400020:2] POSSBL SCAN SHELL M-SPLOIT TCP [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.56.107:54316 -> 192.168.56.102:4444
+11/26/2026-22:53:16.589896  [**] [1:1000005:1] LAB Potential SSH Brute Force - Multiple Connection Attempts [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.56.10:41488 -> 192.168.56.107:22

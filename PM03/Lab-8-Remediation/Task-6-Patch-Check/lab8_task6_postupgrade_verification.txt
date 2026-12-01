@@ -1,0 +1,84 @@
+Sun Nov 29 08:18:10 PM UTC 2026
+=== openssh-server package status ===
++-- Desired=Unknown/Install/Remove/Purge/Hold
+|+- Status=Inst/Not-inst/Confs/Unpack/halF-conf/Half-inst/trig-aWait/Trig-pend
+||+ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+│││ Name           Version    Architecture Description
+├┼┼─══════════════─══════════─════════════─═════════════════════════════════════════════════════════════════
+ii  openssh-server 1:10.6p2-1 amd64        secure shell (SSH) server, for secure access from remote machines
+
+=== ssh.service status ===
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: disabled)
+     Active: active (running) since Sun 2026-11-29 22:08:36 SAST; 9min ago
+ Invocation: ee33561961834f3988c8a231b9a81967
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+   Main PID: 38967 (sshd)
+      Tasks: 1 (limit: 9047)
+     Memory: 1.3M (peak: 2.3M)
+        CPU: 105ms
+     CGroup: /system.slice/ssh.service
+             └─38967 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Nov 29 22:08:36 kali systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Nov 29 22:08:36 kali sshd[38967]: Server listening on 0.0.0.0 port 22.
+Nov 29 22:08:36 kali sshd[38967]: Server listening on :: port 22.
+Nov 29 22:08:36 kali systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+
+=== Packages intentionally kept back by 'apt-get upgrade' (expected behaviour, not a failure — these require dist-upgrade to resolve dependency changes) ===
+Listing...
+cherrytree/kali-rolling 1.7.3+dfsg-0.1 amd64 [upgradable from: 1.2.0+dfsg-1+b2]
+glycin-loaders/kali-rolling 2.2.3+ds-1+b1 amd64 [upgradable from: 2.2.2+ds-1]
+libalgorithm-diff-xs-perl/kali-rolling 0.04-9+b2 amd64 [upgradable from: 0.04-9+b1]
+libapt-pkg-perl/kali-rolling 0.1.43+b2 amd64 [upgradable from: 0.1.43+b1]
+libbit-vector-perl/kali-rolling 7.4-4+b3 amd64 [upgradable from: 7.4-4+b2]
+libclone-perl/kali-rolling 0.51-1+b1 amd64 [upgradable from: 0.51-1]
+libcommon-sense-perl/kali-rolling 3.75-3+b8 amd64 [upgradable from: 3.75-3+b7]
+libcompress-raw-lzma-perl/kali-rolling 2.225-1+b1 amd64 [upgradable from: 2.225-1]
+libcrypt-ssleay-perl/kali-rolling 0.73.06-2+b6 amd64 [upgradable from: 0.73.06-2+b5]
+libcrypt-urandom-perl/kali-rolling 0.55-1+b2 amd64 [upgradable from: 0.55-1+b1]
+libdate-calc-xs-perl/kali-rolling 6.4-3+b3 amd64 [upgradable from: 6.4-3+b2]
+libdbi-perl/kali-rolling 1.656-1+b1 amd64 [upgradable from: 1.656-1]
+libencode-perl/kali-rolling 3.25-1+b1 amd64 [upgradable from: 3.25-1]
+libfcgi-perl/kali-rolling 0.82+ds-3+b4 amd64 [upgradable from: 0.82+ds-3+b3]
+libfile-fcntllock-perl/kali-rolling 0.22-4+b6 amd64 [upgradable from: 0.22-4+b5]
+libgdal39/kali-rolling 3.13.3+dfsg-2+b3 amd64 [upgradable from: 3.13.3+dfsg-2+b2]
+libhtml-parser-perl/kali-rolling 3.86-1+b1 amd64 [upgradable from: 3.86-1]
+libio-compress-brotli-perl/kali-rolling 0.019000-1+b2 amd64 [upgradable from: 0.019000-1+b1]
+libio-pty-perl/kali-rolling 1:1.31-1+b2 amd64 [upgradable from: 1:1.31-1+b1]
+libipc-shareable-perl/kali-rolling 1.19-2+b1 amd64 [upgradable from: 1.19-2]
+libjson-xs-perl/kali-rolling 4.050-1 amd64 [upgradable from: 4.040-1+b1]
+liblocale-gettext-perl/kali-rolling 1.07-10+b2 amd64 [upgradable from: 1.07-10+b1]
+libmath-random-isaac-xs-perl/kali-rolling 1.004-3+b6 amd64 [upgradable from: 1.004-3+b5]
+libnet-dbus-perl/kali-rolling 1.2.0-2+b5 amd64 [upgradable from: 1.2.0-2+b4]
+libnet-dns-sec-perl/kali-rolling 1.28-1+b1 amd64 [upgradable from: 1.28-1]
+libnet-libidn2-perl/kali-rolling 1.02-1+b5 amd64 [upgradable from: 1.02-1+b4]
+libnet-ssleay-perl/kali-rolling 1.96-2+b1 amd64 [upgradable from: 1.96-2]
+libopenexr-3-4-33/kali-rolling 3.4.16+ds-1+b1 amd64 [upgradable from: 3.4.16+ds-1]
+libpskc0t64/kali-rolling 2.6.15-1+b1 amd64 [upgradable from: 2.6.15-1]
+libsnmp45/kali-rolling 5.9.5.2+dfsg-3+b1 amd64 [upgradable from: 5.9.5.2+dfsg-3]
+libsocket6-perl/kali-rolling 0.29-3+b6 amd64 [upgradable from: 0.29-3+b5]
+libstring-crc32-perl/kali-rolling 2.100-2+b5 amd64 [upgradable from: 2.100-2+b4]
+libterm-readkey-perl/kali-rolling 2.38-2+b6 amd64 [upgradable from: 2.38-2+b5]
+libtext-charwidth-perl/kali-rolling 0.04-12+b2 amd64 [upgradable from: 0.04-12+b1]
+libtext-csv-xs-perl/kali-rolling 1.65-1+b1 amd64 [upgradable from: 1.65-1]
+libtext-iconv-perl/kali-rolling 1.7-9+b2 amd64 [upgradable from: 1.7-9+b1]
+libunicode-linebreak-perl/kali-rolling 0.0.20190101-4+b2 amd64 [upgradable from: 0.0.20190101-4+b1]
+libunicode-map-perl/kali-rolling 0.112-13+b7 amd64 [upgradable from: 0.112-13+b6]
+libuuid-perl/kali-rolling 0.40-1+b1 amd64 [upgradable from: 0.40-1]
+libxml-libxml-perl/kali-rolling 2.0207+dfsg+really+2.0134-8+b2 amd64 [upgradable from: 2.0207+dfsg+really+2.0134-8+b1]
+libxml-parser-perl/kali-rolling 2.59-2 amd64 [upgradable from: 2.47-2+b1]
+network-manager-applet/kali-rolling 1.36.0-5 amd64 [upgradable from: 1.36.0-4]
+nm-connection-editor/kali-rolling 1.36.0-5 amd64 [upgradable from: 1.36.0-4]
+node-babel7-runtime/kali-rolling 8.1.1+ds1+~cs177.303.116-1 all [upgradable from: 8.0.4+ds1+~cs177.303.116-3]
+node-babel7/kali-rolling 8.1.1+ds1+~cs177.303.116-1 all [upgradable from: 8.0.4+ds1+~cs177.303.116-3]
+numba-doc/kali-rolling 0.68.1+ds-3 all [upgradable from: 0.65.1+dfsg-3]
+openssh-client-gssapi/kali-rolling 1:10.6p2-1 all [upgradable from: 1:10.2p1-3]
+perl-base/kali-rolling 5.44.0-3 amd64 [upgradable from: 5.42.3-1]
+perl-tk/kali-rolling 1:804.036+git20260828+dfsg-1+b1 amd64 [upgradable from: 1:804.036+git20260828+dfsg-1]
+perl/kali-rolling 5.44.0-3 amd64 [upgradable from: 5.42.3-1]
+python3-uharfbuzz/kali-rolling 0.57.0-2 amd64 [upgradable from: 0.53.3-1+b1]
+snmp/kali-rolling 5.9.5.2+dfsg-3+b1 amd64 [upgradable from: 5.9.5.2+dfsg-3]
+snmpd/kali-rolling 5.9.5.2+dfsg-3+b1 amd64 [upgradable from: 5.9.5.2+dfsg-3]
+Sun Nov 29 08:18:11 PM UTC 2026

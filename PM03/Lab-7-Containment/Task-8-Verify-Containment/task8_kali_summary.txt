@@ -1,0 +1,28 @@
+TASK 8 - CONTAINMENT VERIFICATION (KALI / SURICATA SIDE)
+Lab 7 - PM-03 Defence by Design
+Date: 2026-11-29
+
+QUIET WINDOW: baseline ~12:13 UTC, recheck ~12:28 UTC (15 min)
+
+FINDING: Suricata fast.log showed 0 lines at recheck time.
+INVESTIGATION: systemctl status suricata confirmed the service had been
+running continuously for 50+ minutes with no restart. Inspection of
+/var/log/suricata/ showed eve.json.1.gz and stats.log.1.gz freshly
+rotated at the same timestamp, but fast.log.1.gz was still the OLD
+(Nov 27) archive. Conclusion: a logrotate event truncated fast.log's
+live content without creating a corresponding fresh archive for it -
+a logrotate configuration gap, not evidence of tampering or an
+undetected attack.
+
+RECOVERY: equivalent alert data recovered from the eve.json archive:
+  zcat /var/log/suricata/eve.json.1.gz | grep '"event_type":"alert"'
+Result: 40 alert events recovered (see suricata_alerts_archived.json
+in this folder), of which 17 reference source/dest 192.168.56.102
+(the attacker host from earlier tasks).
+
+CONCLUSION: 40 recovered alerts exactly matches the pre-quiet-window
+baseline alert count. This confirms ZERO NEW Suricata alerts fired
+during the 15-minute quiet window, i.e. containment held on the
+network-monitoring side. The fast.log gap is a logging artifact, not
+a detection gap, because eve.json captured the same events in fuller
+detail throughout.

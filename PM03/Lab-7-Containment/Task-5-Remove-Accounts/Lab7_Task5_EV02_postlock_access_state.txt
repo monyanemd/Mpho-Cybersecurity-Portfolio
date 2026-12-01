@@ -1,0 +1,100 @@
+LAB 7 - TASK 5: REMOVE PERSONNEL AND ACCOUNTS INVOLVED
+EV-02: Post-Lock Access State (After)
+================================================================
+
+Purpose:
+Record the resulting access state for guestuser and svc-sync
+immediately after the lockout commands were run, to be compared
+directly against the EV-01 before-state baseline.
+
+Commands run (Ubuntu Server, mpho@ubuntu03):
+----------------------------------------------------------------------
+date -u
+sudo usermod -L -e 1 -s /usr/sbin/nologin guestuser
+sudo usermod -L -e 1 -s /usr/sbin/nologin -G svc-sync svc-sync
+sudo crontab -u svc-sync -r
+id guestuser
+id svc-sync
+sudo crontab -l -u svc-sync
+date -u
+----------------------------------------------------------------------
+
+Captured output:
+----------------------------------------------------------------------
+Thu Nov 26 07:32:13 PM UTC 2026
+
+uid=1005(guestuser) gid=1007(guestuser) groups=1007(guestuser)
+uid=1006(svc-sync) gid=1008(svc-sync) groups=1008(svc-sync)
+no crontab for svc-sync
+
+Thu Nov 26 07:32:14 PM UTC 2026
+----------------------------------------------------------------------
+
+Comparison - access removed (EV-01 before vs EV-02 after):
+----------------------------------------------------------------------
+Account      | Before                              | After
+-------------|-------------------------------------|------------------
+guestuser    | groups: guestuser only               | groups: unchanged
+             | no sudo, no crontab (no change here) | password locked,
+             |                                       | account expired,
+             |                                       | shell -> nologin
+-------------|-------------------------------------|------------------
+svc-sync     | groups: svc-sync, managers, Lehakoe  | groups: svc-sync
+             | (access to /srv/clientdata + vault)  | only (managers +
+             |                                       | Lehakoe REMOVED)
+             | crontab: */15 heartbeat job present  | crontab: REMOVED
+             |                                       | password locked,
+             |                                       | account expired,
+             |                                       | shell -> nologin
+----------------------------------------------------------------------
+
+Analyst findings:
+- guestuser: group membership was already minimal (no further access
+  to strip), so the action here is purely the lockout itself -
+  password disabled, account expiry forced to 1 Jan 1970, and shell
+  changed to /usr/sbin/nologin so even a successful authentication
+  would not grant a shell.
+- svc-sync: the actual sensitive-data access (membership in
+  "managers" and "Lehakoe") has been removed, in addition to the same
+  lockout actions applied to guestuser. This directly revokes the
+  access this account was abusing at /srv/clientdata and the
+  encrypted vault.
+- The persistence mechanism (cron heartbeat job) has been deleted
+  entirely, closing the gap that a password lock alone would have
+  left open (locking a password does not stop an existing cron job
+  from continuing to execute under that UID).
+- No live sessions or processes existed under either account at the
+  time of lockout (confirmed in EV-01), so no forced session
+  termination was required beyond the preventive pkill check already
+  performed.
+
+HR / insider-handling note (per guide requirement):
+- guestuser was an externally-introduced, unauthorised account (not a
+  real employee) - its lockout is a straightforward technical control
+  action; no HR involvement is required for this account.
+- svc-sync represents the pattern of a legitimate account being
+  misused. In a real incident where a legitimate employee/service
+  account is found to have been used for unauthorised access by an
+  insider (rather than purely external compromise), the SOC analyst's
+  role is to lock the account and preserve evidence (as done here),
+  then hand off to HR and/or Legal/People & Culture for the
+  personnel-side investigation and any disciplinary or employment
+  action - the SOC does not itself make personnel decisions. The
+  incident log should record the time of handoff and to whom it was
+  escalated.
+
+Verification pending:
+- Independent confirmation of expiry date and login shell via
+  `chage -l` and `getent passwd` has been requested and is still
+  outstanding at the time of this evidence capture; will be logged
+  as a follow-up evidence item (EV-04) once captured.
+
+MITRE ATT&CK mapping (unchanged, carried from Task 3):
+- T1110 (Brute Force) - guestuser
+- T1078 (Valid Accounts) - svc-sync
+- T1053.003 (Scheduled Task/Job: Cron) - svc-sync, now remediated
+  (crontab entry deleted)
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps.

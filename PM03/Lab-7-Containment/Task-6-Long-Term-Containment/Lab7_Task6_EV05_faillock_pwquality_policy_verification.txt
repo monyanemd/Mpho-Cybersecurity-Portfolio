@@ -1,0 +1,99 @@
+LAB 7 - TASK 6: LONG-TERM CONTAINMENT
+EV-05: pwquality + faillock Policy Configuration and Live Verification
+================================================================
+
+Purpose:
+Record the system-wide password complexity and account lockout policy
+put in place after the incident, and prove (via a live controlled
+test) that it is actually enforced, not just present in a config file.
+
+Gap identified before remediation:
+- libpam-pwquality was NOT installed - no password complexity rules
+  existed at all.
+- pam_faillock was NOT referenced anywhere in /etc/pam.d/common-auth
+  or /etc/pam.d/common-account - account lockout after failed logins
+  was not active at the OS level, despite faillock.conf existing on
+  disk with (unused) default settings. This may help explain why the
+  original brute-force against guestuser was only stopped at the
+  network layer (Fail2ban), not the OS authentication layer.
+
+Remediation applied:
+1. Installed libpam-pwquality (auto-wired into
+   /etc/pam.d/common-password by pam-auth-update as
+   "pam_pwquality.so retry=3").
+2. Appended to /etc/security/pwquality.conf:
+     minlen = 12
+     minclass = 3
+     maxrepeat = 3
+3. Manually wired pam_faillock into PAM:
+     /etc/pam.d/common-auth:
+       auth required pam_faillock.so preauth   (before pam_unix.so)
+       auth [default=die] pam_faillock.so authfail   (after pam_unix.so)
+     /etc/pam.d/common-account:
+       account required pam_faillock.so   (appended)
+4. Appended to /etc/security/faillock.conf:
+     deny = 5
+     unlock_time = 900
+     fail_interval = 900
+     audit
+
+Live verification test (non-critical account "audit_test" used,
+NOT involved in the actual incident):
+----------------------------------------------------------------------
+date -u
+sudo faillock --user audit_test --reset
+for i in 1 2 3 4 5 6; do echo "wrongpassword$i" | su - audit_test -c whoami; done
+sudo faillock --user audit_test
+date -u
+----------------------------------------------------------------------
+
+Captured output:
+----------------------------------------------------------------------
+Thu Nov 26 08:27:08 PM UTC 2026
+
+Password: su: Permission denied   [attempt 1]
+Password: su: Permission denied   [attempt 2]
+Password: su: Permission denied   [attempt 3]
+Password: su: Permission denied   [attempt 4]
+Password: su: Permission denied   [attempt 5]
+The account is locked due to 5 failed logins. (15 minutes left to unlock)
+Password: su: Authentication failure   [attempt 6 - now blocked by lock]
+
+audit_test:
+When                      Type  Source  Valid
+2026-11-26 20:27:08 UTC   SVC   su-l    V
+2026-11-26 20:27:11 UTC   SVC   su-l    V
+2026-11-26 20:27:14 UTC   SVC   su-l    V
+2026-11-26 20:27:17 UTC   SVC   su-l    V
+2026-11-26 20:27:20 UTC   SVC   su-l    V
+
+Thu Nov 26 08:27:27 PM UTC 2026
+----------------------------------------------------------------------
+
+Analyst findings:
+- Exactly 5 failed attempts were recorded before the account locked,
+  matching the configured deny=5 threshold precisely.
+- The lockout message explicitly stated "15 minutes left to unlock",
+  matching the configured unlock_time=900 (seconds = 15 minutes).
+- An initial test attempt using `sudo su - audit_test` produced no
+  faillock entries at all - this was identified as a testing error,
+  not a policy failure: `sudo su` runs as root and bypasses PAM
+  authentication entirely (root can switch user without a password
+  check), so it never exercised the pam_faillock module. The test was
+  corrected to run `su` as the non-root `mpho` account instead, which
+  genuinely invokes PAM authentication and produced the expected
+  lockout behaviour shown above.
+- audit_test's faillock state was reset again after this test
+  (`sudo faillock --user audit_test --reset`) to leave the account in
+  a clean, unlocked state, since it is not part of the incident and
+  should not remain locked as a side effect of this verification.
+
+MITRE ATT&CK mapping:
+- Not applicable - this is a defensive hardening control, not an
+  attacker technique. It directly mitigates against a repeat of
+  T1110 (Brute Force), the technique that compromised guestuser in
+  this incident.
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps.

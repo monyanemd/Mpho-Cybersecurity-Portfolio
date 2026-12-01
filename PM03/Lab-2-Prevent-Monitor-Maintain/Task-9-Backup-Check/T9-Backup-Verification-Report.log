@@ -1,0 +1,100 @@
+==================================================
+PM-03 LAB 2 - TASK 9 BACKUP VERIFICATION REPORT
+Date: Wed Nov 18 02:03:26 PM UTC 2026
+Hostname: ubuntu03
+==================================================
+
+--------------------------------------------------
+COMMAND: sudo crontab -l
+--------------------------------------------------
+no crontab for root
+
+--------------------------------------------------
+COMMAND: crontab -l
+--------------------------------------------------
+no crontab for mpho
+
+--------------------------------------------------
+COMMAND: ls -lah /etc/cron.d/ /etc/cron.daily/ /etc/cron.hourly/
+--------------------------------------------------
+/etc/cron.d/:
+total 24K
+drwxr-xr-x   2 root root 4.0K Aug 26 05:01 .
+drwxr-xr-x 120 root root  12K Nov 17 10:02 ..
+-rw-r--r--   1 root root  102 Nov  5  2025 .placeholder
+-rw-r--r--   1 root root  188 Feb 13  2026 e2scrub_all
+
+/etc/cron.daily/:
+total 44K
+drwxr-xr-x   2 root root 4.0K Nov  5 13:07 .
+drwxr-xr-x 120 root root  12K Nov 17 10:02 ..
+-rw-r--r--   1 root root  102 Nov  5  2025 .placeholder
+-rwxr-xr-x   1 root root  376 Jul  3 11:16 apport
+-rwxr-xr-x   1 root root 1.5K Apr  7  2026 apt-compat
+-rwxr-xr-x   1 root root  510 Oct 14  2025 dailyaidecheck
+-rwxr-xr-x   1 root root  123 Dec 16  2025 dpkg
+-rwxr-xr-x   1 root root  377 Dec  6  2025 logrotate
+-rwxr-xr-x   1 root root 1.4K May  2  2025 man-db
+
+/etc/cron.hourly/:
+total 20K
+drwxr-xr-x   2 root root 4.0K Aug 26 05:01 .
+drwxr-xr-x 120 root root  12K Nov 17 10:02 ..
+-rw-r--r--   1 root root  102 Nov  5  2025 .placeholder
+
+--------------------------------------------------
+COMMAND: systemctl list-timers --all --no-pager
+--------------------------------------------------
+NEXT                            LEFT LAST                              PASSED UNIT                           ACTIVATES
+Wed 2026-11-18 14:10:00 UTC     6min Wed 2026-11-18 14:00:02 UTC 3min 23s ago sysstat-collect.timer          sysstat-collect.service
+Wed 2026-11-18 14:49:18 UTC    45min Tue 2026-11-17 18:50:50 UTC            - man-db.timer                   man-db.service
+Wed 2026-11-18 15:09:16 UTC  1h 5min Wed 2026-11-18 14:02:36 UTC      49s ago fwupd-refresh.timer            fwupd-refresh.service
+Wed 2026-11-18 15:54:20 UTC 1h 50min Tue 2026-11-17 20:31:24 UTC            - motd-news.timer                motd-news.service
+Thu 2026-11-19 00:00:00 UTC       9h Wed 2026-11-18 08:51:47 UTC            - dpkg-db-backup.timer           dpkg-db-backup.service
+Thu 2026-11-19 00:00:00 UTC       9h -                                      - sysstat-rotate.timer           sysstat-rotate.service
+Thu 2026-11-19 00:07:00 UTC      10h -                                      - sysstat-summary.timer          sysstat-summary.service
+Thu 2026-11-19 00:25:33 UTC      10h Wed 2026-11-18 09:06:17 UTC            - logrotate.timer                logrotate.service
+Thu 2026-11-19 00:27:40 UTC      10h -                                      - lynis.timer                    lynis.service
+Thu 2026-11-19 01:54:13 UTC      11h Wed 2026-11-18 08:59:08 UTC            - dailyaidecheck.timer           dailyaidecheck.service
+Thu 2026-11-19 05:45:37 UTC      15h Wed 2026-11-18 09:52:32 UTC            - apt-daily.timer                apt-daily.service
+Thu 2026-11-19 06:52:03 UTC      16h Wed 2026-11-18 09:06:50 UTC            - apt-daily-upgrade.timer        apt-daily-upgrade.service
+Thu 2026-11-19 12:43:21 UTC      22h Wed 2026-11-18 12:43:21 UTC 1h 20min ago update-notifier-download.timer update-notifier-download.service
+Thu 2026-11-19 12:53:12 UTC      22h Wed 2026-11-18 12:53:12 UTC 1h 10min ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Sun 2026-11-22 03:10:14 UTC   3 days Mon 2026-11-16 13:47:14 UTC            - xfs_scrub_all.timer            xfs_scrub_all.service
+Sun 2026-11-22 03:10:43 UTC   3 days Mon 2026-11-16 13:47:08 UTC            - e2scrub_all.timer              e2scrub_all.service
+Mon 2026-11-23 00:51:07 UTC   4 days Mon 2026-11-16 14:55:58 UTC            - fstrim.timer                   fstrim.service
+Tue 2026-11-24 15:22:24 UTC   6 days Mon 2026-11-02 18:48:37 UTC            - update-notifier-motd.timer     update-notifier-motd.service
+-                                  - -                                      - apport-autoreport.timer        apport-autoreport.service
+-                                  - -                                      - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                  - -                                      - ua-timer.timer                 ua-timer.service
+
+21 timers listed.
+
+BACKUP-RELATED SERVICES AND TIMERS
+dpkg-db-backup.service                       static          -
+rsync.service                                disabled        enabled
+dpkg-db-backup.timer                         enabled         enabled
+
+BACKUP FILE SEARCH
+/etc/aide/aide.conf.d/31_aide_borgbackup
+/home/mpho/T9-Backup-Verification-Report.log
+/home/mpho/t9-backup-check.sh
+
+BORG INSTALLATION CHECK
+Borg executable not found.
+
+RSYNC SERVICE STATUS
+○ rsync.service - fast remote file copy program daemon
+     Loaded: loaded (/usr/lib/systemd/system/rsync.service; disabled; preset: enabled)
+     Active: inactive (dead)
+       Docs: man:rsync(1)
+             man:rsyncd.conf(5)
+
+==================================================
+ASSESSMENT
+No operational backup job for sensitive user data
+was identified during these checks.
+Last successful user-data backup: Not established.
+Finding: Potential backup-control vulnerability.
+==================================================
+Report completed: Wed Nov 18 02:03:27 PM UTC 2026

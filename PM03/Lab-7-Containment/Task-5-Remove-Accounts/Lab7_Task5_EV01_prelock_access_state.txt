@@ -1,0 +1,78 @@
+LAB 7 - TASK 5: REMOVE PERSONNEL AND ACCOUNTS INVOLVED
+EV-01: Pre-Lock Access State (Before)
+================================================================
+
+Purpose:
+Record the exact access each involved account held BEFORE any lockout
+action, so the "access removed" can be proven against a known baseline.
+
+Accounts in scope:
+- guestuser (uid 1005) - UNAUTHORISED account: initial brute-forced
+  entry point (Lab 6 finding, T1110 - Brute Force).
+- svc-sync (uid 1006) - COMPROMISED account: pre-existing/legitimate
+  service account abused for persistence and sensitive-data access
+  (T1078 - Valid Accounts).
+
+Commands run (Ubuntu Server, mpho@ubuntu03):
+----------------------------------------------------------------------
+date -u
+id guestuser
+sudo -l -U guestuser
+sudo crontab -l -u guestuser
+id svc-sync
+sudo -l -U svc-sync
+sudo crontab -l -u svc-sync
+date -u
+----------------------------------------------------------------------
+
+Captured output:
+----------------------------------------------------------------------
+Thu Nov 26 07:26:56 PM UTC 2026
+
+uid=1005(guestuser) gid=1007(guestuser) groups=1007(guestuser)
+User guestuser is not allowed to run sudo on ubuntu03.
+no crontab for guestuser
+
+uid=1006(svc-sync) gid=1008(svc-sync) groups=1008(svc-sync),1001(managers),1003(Lehakoe)
+User svc-sync is not allowed to run sudo on ubuntu03.
+*/15 * * * * /usr/bin/touch /tmp/.svc-sync-heartbeat
+
+Thu Nov 26 07:26:56 PM UTC 2026
+----------------------------------------------------------------------
+
+Additional pre-lock checks (same session):
+----------------------------------------------------------------------
+who                                  -> no guestuser/svc-sync sessions
+sudo loginctl list-sessions          -> only mpho sessions active
+sudo w -u                            -> only mpho sessions active
+ps -u guestuser -u svc-sync          -> no processes running
+sudo pkill -KILL -u guestuser        -> nothing to kill (no output)
+sudo pkill -KILL -u svc-sync         -> nothing to kill (no output)
+----------------------------------------------------------------------
+
+Analyst findings (before state):
+- guestuser: minimal footprint - no sudo, no crontab, member only of
+  its own group. Consistent with a purely brute-forced entry point
+  with no further privilege escalation (confirmed: no privilege
+  escalation path existed on this host).
+- svc-sync: no sudo rights, BUT holds membership in "managers" and
+  "Lehakoe" groups - these are the groups that actually control
+  access to /srv/clientdata and the encrypted vault at
+  /mnt/clientdata. This group membership, not sudo, is the real
+  access this account abused.
+- svc-sync has an active personal crontab entry (the persistence
+  mechanism documented in Lab7_Task3_EV02/EV05).
+- Neither account had an active login session or running process at
+  the time of this check - both were already cut off from the network
+  by the Task 2 UFW block, so "end their sessions" is confirmed
+  already satisfied; no live session existed to forcibly terminate.
+
+MITRE ATT&CK mapping:
+- T1110 (Brute Force) - guestuser, initial access.
+- T1078 (Valid Accounts) - svc-sync, abused legitimate account access
+  via group membership.
+- T1053.003 (Scheduled Task/Job: Cron) - svc-sync, persistence.
+
+Collected by: Mpho (SOC Analyst Trainee)
+Collection method: Live terminal commands via SSH (mpho@ubuntu03),
+  bookended with UTC timestamps.

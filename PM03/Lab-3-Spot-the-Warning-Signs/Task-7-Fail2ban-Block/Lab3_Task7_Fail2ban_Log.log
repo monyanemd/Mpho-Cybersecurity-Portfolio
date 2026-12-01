@@ -1,0 +1,13 @@
+=== Task 7: Fail2ban automatic block, 23 Nov 2026 ===
+2026-11-23 14:52:15,719 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:15
+2026-11-23 14:52:15,736 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:15
+2026-11-23 14:52:15,739 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:15
+2026-11-23 14:52:15,742 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:15
+2026-11-23 14:52:18,977 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:18
+2026-11-23 14:52:19,136 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:19
+2026-11-23 14:52:19,478 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:19
+2026-11-23 14:52:19,535 fail2ban.actions        [1115]: NOTICE  [sshd] Ban 192.168.56.102
+2026-11-23 14:52:19,973 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:19
+2026-11-23 14:52:20,979 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:20
+2026-11-23 14:52:20,982 fail2ban.filter         [1115]: INFO    [sshd] Found 192.168.56.102 - 2026-11-23 14:52:20
+2026-11-23 15:02:21,375 fail2ban.actions        [1115]: NOTICE  [sshd] Unban 192.168.56.102
