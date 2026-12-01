@@ -33,3 +33,10 @@ Risk that remains open after **Remediation**.
 **Containment**:
 An action that stops an identified source from causing further activity.
 _Avoid_: Eradication
+
+**Weakened state**:
+A lab system with weaknesses introduced on purpose, to be compared against its **Baseline**.
+
+**Credentialed scan**:
+A vulnerability scan that logs in to the target and so can see inside it.
+_Avoid_: Authenticated scan
