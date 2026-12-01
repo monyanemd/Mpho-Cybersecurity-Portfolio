@@ -1,0 +1,17 @@
+# OS and editor clutter
+desktop.ini
+Thumbs.db
+.DS_Store
+~$*
+*.tmp
+
+# Archives are not published
+*.zip
+
+# Secrets
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*[Rr]ecovery [Kk]ey*
